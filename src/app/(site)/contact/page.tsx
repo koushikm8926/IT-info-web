@@ -29,9 +29,9 @@ export default function ContactPage() {
   return (
     <div className="space-y-20 pb-20">
       {/* 1. HERO SECTION */}
-      <HeroReveal className="bg-gradient-to-b from-navy-900 via-navy-800 to-navy-900 text-white pt-16 pb-20 overflow-hidden">
+      <HeroReveal className="hero-light pt-16 pb-20 overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
-          <div className="text-xs font-semibold text-blue-300">
+          <div className="text-xs font-semibold text-slate-700">
             <Link href="/" className="hover:underline">
               Home
             </Link>{" "}
@@ -39,10 +39,10 @@ export default function ContactPage() {
           </div>
 
           <div className="max-w-3xl space-y-4">
-            <h1 className="text-4xl sm:text-5xl font-black tracking-tight text-white leading-tight">
+            <h1 className="text-4xl sm:text-5xl font-black tracking-tight text-slate-900 leading-tight">
               Contact Us
             </h1>
-            <p className="text-base sm:text-lg text-slate-300 font-normal leading-relaxed">
+            <p className="text-base sm:text-lg text-slate-600 font-normal leading-relaxed">
               Have a requirement, query or partnership idea? We&apos;re here to help.
             </p>
           </div>
@@ -58,7 +58,7 @@ export default function ContactPage() {
               <span className="text-xs font-bold uppercase tracking-wider text-blue-600">
                 Get in Touch
               </span>
-              <h2 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight mt-1">
+              <h2 className="section-title text-2xl sm:text-3xl font-black text-slate-900 tracking-tight mt-1">
                 Send Us an Enquiry
               </h2>
               <p className="text-xs text-slate-500 mt-1">
@@ -80,7 +80,7 @@ export default function ContactPage() {
                 </p>
                 <button
                   onClick={() => setSubmitted(false)}
-                  className="px-6 py-2.5 rounded-xl bg-blue-600 text-white font-bold text-xs"
+                  className="px-6 py-2.5 rounded-xl btn-primary font-bold text-xs"
                 >
                   Send Another Enquiry
                 </button>
@@ -208,7 +208,7 @@ export default function ContactPage() {
                 <button
                   type="submit"
                   disabled={pending}
-                  className="w-full py-3.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs shadow-md transition-all disabled:opacity-60 flex items-center justify-center gap-2"
+                  className="w-full py-3.5 rounded-xl btn-primary font-bold text-xs transition-all disabled:opacity-60 flex items-center justify-center gap-2"
                 >
                   <Send className="w-3.5 h-3.5" />
                   {pending ? "Sending…" : "Submit Enquiry"}
@@ -317,7 +317,7 @@ export default function ContactPage() {
 
       {/* 3. NEED IMMEDIATE ASSISTANCE BANNER */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="rounded-3xl bg-gradient-to-r from-blue-700 via-blue-800 to-navy-900 text-white p-8 md:p-10 shadow-2xl flex flex-col md:flex-row items-center justify-between gap-6">
+        <div className="rounded-3xl cta-band p-8 md:p-10 shadow-2xl flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="flex items-center gap-4">
             <div className="w-12 h-12 rounded-2xl bg-blue-600 flex items-center justify-center shrink-0">
               <PhoneCall className="w-6 h-6 text-white" />

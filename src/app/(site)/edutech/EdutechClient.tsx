@@ -55,9 +55,9 @@ export function EdutechClient({ courses }: { courses: CatalogCourse[] }) {
   return (
     <div className="space-y-20 pb-20">
       {/* 1. HERO SECTION */}
-      <HeroReveal className="bg-gradient-to-b from-navy-900 via-navy-800 to-navy-900 text-white pt-16 pb-24 md:pt-20 md:pb-28 overflow-hidden">
+      <HeroReveal className="hero-light pt-16 pb-24 md:pt-20 md:pb-28 overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
-          <div className="text-xs font-semibold text-blue-300">
+          <div className="text-xs font-semibold text-slate-700">
             <Link href="/" className="hover:underline">
               Home
             </Link>{" "}
@@ -66,16 +66,16 @@ export function EdutechClient({ courses }: { courses: CatalogCourse[] }) {
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             <div className="lg:col-span-7 space-y-5">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-400/30 text-amber-300 text-xs font-bold uppercase tracking-wider">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/70 border border-blue-200 text-blue-700 text-xs font-bold uppercase tracking-wider">
                 Innovexa Edutech
               </div>
-              <h1 className="text-4xl sm:text-5xl font-black tracking-tight text-white leading-tight">
+              <h1 className="text-4xl sm:text-5xl font-black tracking-tight text-slate-900 leading-tight">
                 Industry-Ready IT Training &{" "}
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-orange-300 to-yellow-200">
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-700 to-blue-500">
                   Skill Development
                 </span>
               </h1>
-              <p className="text-base sm:text-lg text-slate-300 font-normal leading-relaxed max-w-2xl">
+              <p className="text-base sm:text-lg text-slate-600 font-normal leading-relaxed max-w-2xl">
                 Upgrade your skills with practical, project-based training in
                 high-demand IT and technology domains. Taught by enterprise
                 practitioners with dedicated placement support.
@@ -83,14 +83,14 @@ export function EdutechClient({ courses }: { courses: CatalogCourse[] }) {
               <div className="flex flex-wrap gap-4 pt-2">
                 <a
                   href="#courses"
-                  className="px-6 py-3.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-semibold text-sm shadow-lg shadow-blue-600/30 transition-all flex items-center gap-2"
+                  className="px-6 py-3.5 rounded-xl btn-primary font-semibold text-sm transition-all flex items-center gap-2"
                 >
                   Explore Courses
                   <ArrowRight className="w-4 h-4" />
                 </a>
                 <a
                   href="#journey"
-                  className="px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white font-semibold text-sm transition-all flex items-center gap-2"
+                  className="px-6 py-3.5 rounded-xl btn-outline font-semibold text-sm transition-all flex items-center gap-2"
                 >
                   <PlayCircle className="w-4 h-4" />
                   How We Train
@@ -100,7 +100,7 @@ export function EdutechClient({ courses }: { courses: CatalogCourse[] }) {
 
             {/* Glowing Laptop Edutech Image */}
             <div className="lg:col-span-5 relative">
-              <div className="rounded-2xl overflow-hidden border border-white/20 shadow-2xl group">
+              <div className="rounded-2xl overflow-hidden border border-white shadow-xl shadow-blue-900/15 group">
                 <Image
                   src="/images/hero-edutech.jpg"
                   alt="Modern Interactive Coding Interface and Edutech Platform"
@@ -121,10 +121,10 @@ export function EdutechClient({ courses }: { courses: CatalogCourse[] }) {
           <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
             {[
               { label: "Industry-Focused Curriculum", icon: BookOpen, color: "text-blue-600" },
-              { label: "Hands-On Live Training", icon: Laptop, color: "text-sky-600" },
+              { label: "Hands-On Live Training", icon: Laptop, color: "text-blue-600" },
               { label: "Real-World Projects", icon: Code2, color: "text-indigo-600" },
-              { label: "Expert Trainers", icon: Users2, color: "text-teal-600" },
-              { label: "Certification Support", icon: Award, color: "text-amber-600" },
+              { label: "Expert Trainers", icon: Users2, color: "text-blue-600" },
+              { label: "Certification Support", icon: Award, color: "text-blue-600" },
             ].map((feature, idx) => (
               <div
                 key={idx}
@@ -143,7 +143,7 @@ export function EdutechClient({ courses }: { courses: CatalogCourse[] }) {
       {/* 3. COURSES WITH FEES (prices are edited in /admin/courses) */}
       <section id="courses" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center space-y-3 mb-12">
-          <h2 className="text-3xl font-black text-slate-900 tracking-tight">
+          <h2 className="section-title text-3xl font-black text-slate-900 tracking-tight">
             Our Live Courses
           </h2>
           <p className="text-sm text-slate-500 max-w-xl mx-auto">
@@ -164,7 +164,7 @@ export function EdutechClient({ courses }: { courses: CatalogCourse[] }) {
       {/* 3b. OUR TRAINING PROGRAMS (8 CARDS) */}
       <section id="programs" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center space-y-3 mb-12">
-          <h2 className="text-3xl font-black text-slate-900 tracking-tight">
+          <h2 className="section-title text-3xl font-black text-slate-900 tracking-tight">
             Our Training Programs
           </h2>
           <p className="text-sm text-slate-500 max-w-xl mx-auto">
@@ -184,13 +184,13 @@ export function EdutechClient({ courses }: { courses: CatalogCourse[] }) {
               title: "Cloud & DevOps",
               sub: "AWS, Azure, Docker, Kubernetes, CI/CD",
               icon: Cloud,
-              color: "text-sky-600 bg-sky-50",
+              color: "text-blue-600 bg-blue-50",
             },
             {
               title: "Data & AI",
               sub: "Data Analytics, Data Science, Machine Learning, Generative AI",
               icon: Cpu,
-              color: "text-purple-600 bg-purple-50",
+              color: "text-indigo-600 bg-indigo-50",
             },
             {
               title: "Testing & QA",
@@ -202,19 +202,19 @@ export function EdutechClient({ courses }: { courses: CatalogCourse[] }) {
               title: "Mobile App Development",
               sub: "Android (Kotlin), iOS (Swift), Cross-Platform (Flutter)",
               icon: Smartphone,
-              color: "text-amber-600 bg-amber-50",
+              color: "text-blue-600 bg-blue-50",
             },
             {
               title: "UI/UX & Product Design",
               sub: "UI/UX Design, Figma, Design Systems",
               icon: Palette,
-              color: "text-rose-600 bg-rose-50",
+              color: "text-indigo-600 bg-indigo-50",
             },
             {
               title: "IT Operations",
               sub: "DevOps, SRE, Infrastructure, Monitoring & Automation",
               icon: Server,
-              color: "text-cyan-600 bg-cyan-50",
+              color: "text-blue-600 bg-blue-50",
             },
             {
               title: "Emerging Technologies",
@@ -225,7 +225,7 @@ export function EdutechClient({ courses }: { courses: CatalogCourse[] }) {
           ].map((prog, idx) => (
             <div
               key={idx}
-              className="p-6 rounded-2xl border border-slate-100 bg-white hover:border-amber-300 hover:shadow-lg transition-all flex flex-col justify-between group"
+              className="p-6 rounded-2xl soft-card border border-slate-100 bg-white hover:border-blue-300 hover:shadow-lg transition-all flex flex-col justify-between group"
             >
               <div className="space-y-4">
                 <div
@@ -257,7 +257,7 @@ export function EdutechClient({ courses }: { courses: CatalogCourse[] }) {
       {/* 4. OUR LEARNING JOURNEY */}
       <section id="journey" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center space-y-3 mb-12">
-          <h2 className="text-3xl font-black text-slate-900 tracking-tight">
+          <h2 className="section-title text-3xl font-black text-slate-900 tracking-tight">
             Our Learning Journey
           </h2>
           <p className="text-sm text-slate-500 max-w-xl mx-auto">
@@ -275,9 +275,9 @@ export function EdutechClient({ courses }: { courses: CatalogCourse[] }) {
           ].map((item, idx) => (
             <div
               key={idx}
-              className="p-5 rounded-2xl border border-slate-100 bg-white hover:shadow-md transition-all text-center space-y-2"
+              className="p-5 rounded-2xl soft-card border border-slate-100 bg-white hover:shadow-md transition-all text-center space-y-2"
             >
-              <div className="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 mx-auto flex items-center justify-center">
+              <div className="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 mx-auto flex items-center justify-center">
                 <item.icon className="w-5 h-5" />
               </div>
               <h4 className="text-sm font-bold text-slate-900">{item.step}</h4>
@@ -327,7 +327,7 @@ export function EdutechClient({ courses }: { courses: CatalogCourse[] }) {
 
                 <button
                   onClick={() => setEnrollModalCourse(batch.courseTitle)}
-                  className="w-full py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs shadow-xs transition-colors"
+                  className="w-full py-2.5 rounded-xl btn-primary font-bold text-xs transition-colors"
                 >
                   Reserve My Seat →
                 </button>
@@ -340,7 +340,7 @@ export function EdutechClient({ courses }: { courses: CatalogCourse[] }) {
       {/* 6. WHY CHOOSE INNOVEXA EDUTECH? */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center space-y-3 mb-12">
-          <h2 className="text-3xl font-black text-slate-900 tracking-tight">
+          <h2 className="section-title text-3xl font-black text-slate-900 tracking-tight">
             Why Choose Innovexa Edutech?
           </h2>
           <p className="text-sm text-slate-500 max-w-xl mx-auto">
@@ -359,7 +359,7 @@ export function EdutechClient({ courses }: { courses: CatalogCourse[] }) {
           ].map((item, idx) => (
             <div
               key={idx}
-              className="p-4 rounded-xl border border-slate-100 bg-white text-center space-y-1.5 shadow-xs"
+              className="p-4 rounded-xl soft-card border border-slate-100 bg-white text-center space-y-1.5 shadow-xs"
             >
               <CheckCircle2 className="w-5 h-5 text-emerald-500 mx-auto" />
               <h4 className="text-xs font-bold text-slate-900">{item.title}</h4>
@@ -399,7 +399,7 @@ export function EdutechClient({ courses }: { courses: CatalogCourse[] }) {
                 </p>
                 <button
                   onClick={closeModal}
-                  className="px-5 py-2.5 rounded-xl bg-blue-600 text-white font-bold text-xs"
+                  className="px-5 py-2.5 rounded-xl btn-primary font-bold text-xs"
                 >
                   Close
                 </button>
@@ -413,7 +413,7 @@ export function EdutechClient({ courses }: { courses: CatalogCourse[] }) {
                 className="space-y-4"
               >
                 <div>
-                  <span className="text-[10px] font-bold text-amber-600 uppercase tracking-wider">
+                  <span className="text-[10px] font-bold text-blue-600 uppercase tracking-wider">
                     Course Enquiry
                   </span>
                   <h3 className="text-lg font-bold text-slate-900">
@@ -477,7 +477,7 @@ export function EdutechClient({ courses }: { courses: CatalogCourse[] }) {
                 <button
                   type="submit"
                   disabled={pending}
-                  className="w-full py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs shadow-md transition-all disabled:opacity-60 flex items-center justify-center gap-2"
+                  className="w-full py-3 rounded-xl btn-primary font-bold text-xs transition-all disabled:opacity-60 flex items-center justify-center gap-2"
                 >
                   <Send className="w-3.5 h-3.5" />
                   {pending ? "Sending…" : "Submit Course Enquiry"}

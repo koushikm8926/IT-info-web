@@ -67,7 +67,7 @@ export function Footer() {
                   <button
                     type="submit"
                     disabled={pending}
-                    className="px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-500 font-bold text-xs text-white shadow-md transition-all disabled:opacity-60 shrink-0 flex items-center justify-center gap-1.5"
+                    className="px-6 py-3 rounded-xl btn-primary font-bold text-xs transition-all disabled:opacity-60 shrink-0 flex items-center justify-center gap-1.5"
                   >
                     <span>Subscribe</span>
                     <ArrowRight className="w-3.5 h-3.5" />

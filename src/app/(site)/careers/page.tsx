@@ -59,9 +59,9 @@ export default function CareersPage() {
   return (
     <div className="space-y-20 pb-20">
       {/* 1. HERO SECTION */}
-      <HeroReveal className="bg-gradient-to-b from-navy-900 via-navy-800 to-navy-900 text-white pt-16 pb-20 overflow-hidden">
+      <HeroReveal className="hero-light pt-16 pb-20 overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
-          <div className="text-xs font-semibold text-blue-300">
+          <div className="text-xs font-semibold text-slate-700">
             <Link href="/" className="hover:underline">
               Home
             </Link>{" "}
@@ -69,27 +69,27 @@ export default function CareersPage() {
           </div>
 
           <div className="max-w-3xl space-y-4">
-            <h1 className="text-4xl sm:text-5xl font-black tracking-tight text-white leading-tight">
+            <h1 className="text-4xl sm:text-5xl font-black tracking-tight text-slate-900 leading-tight">
               Build Your Career with{" "}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-300 via-sky-300 to-indigo-300">
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-700 to-blue-500">
                 Innovexa Systems
               </span>
             </h1>
-            <p className="text-base sm:text-lg text-slate-300 font-normal leading-relaxed">
+            <p className="text-base sm:text-lg text-slate-600 font-normal leading-relaxed">
               Be part of a multi-vertical technology company where you can work on
               real-world projects, grow your skills and build a meaningful career.
             </p>
             <div className="flex flex-wrap gap-4 pt-2">
               <a
                 href="#open-positions"
-                className="px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-semibold text-sm shadow-md transition-all flex items-center gap-2"
+                className="px-6 py-3 rounded-xl btn-primary font-semibold text-sm transition-all flex items-center gap-2"
               >
                 View Open Positions
                 <ArrowRight className="w-4 h-4" />
               </a>
               <a
                 href="#culture"
-                className="px-6 py-3 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white font-semibold text-sm transition-all"
+                className="px-6 py-3 rounded-xl btn-outline font-semibold text-sm transition-all"
               >
                 Our Work Culture
               </a>
@@ -123,7 +123,7 @@ export default function CareersPage() {
             </div>
 
             <div className="flex items-center gap-3">
-              <div className="p-3 rounded-xl bg-teal-50 text-teal-600">
+              <div className="p-3 rounded-xl bg-blue-50 text-blue-600">
                 <Users2 className="w-6 h-6" />
               </div>
               <div>
@@ -133,7 +133,7 @@ export default function CareersPage() {
             </div>
 
             <div className="flex items-center gap-3">
-              <div className="p-3 rounded-xl bg-amber-50 text-amber-600">
+              <div className="p-3 rounded-xl bg-blue-50 text-blue-600">
                 <MapPin className="w-6 h-6" />
               </div>
               <div>
@@ -148,7 +148,7 @@ export default function CareersPage() {
       {/* 3. OPEN POSITIONS WITH SEARCH & FILTERS */}
       <section id="open-positions" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="mb-8">
-          <h2 className="text-3xl font-black text-slate-900 tracking-tight">
+          <h2 className="section-title text-3xl font-black text-slate-900 tracking-tight">
             Open Positions
           </h2>
           <p className="text-sm text-slate-500 mt-1">
@@ -234,7 +234,7 @@ export default function CareersPage() {
               filteredJobs.map((job) => (
                 <div
                   key={job.id}
-                  className="p-5 rounded-2xl border border-slate-100 bg-white hover:border-blue-300 hover:shadow-md transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-4 group"
+                  className="p-5 rounded-2xl soft-card border border-slate-100 bg-white hover:border-blue-300 hover:shadow-md transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-4 group"
                 >
                   <div className="space-y-2">
                     <h3 className="text-base font-bold text-slate-900 group-hover:text-blue-600 transition-colors">
@@ -273,7 +273,7 @@ export default function CareersPage() {
                       setActiveApplyJob(job);
                       setApplicationSubmitted(false);
                     }}
-                    className="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs shadow-xs transition-colors shrink-0 flex items-center justify-center gap-1"
+                    className="px-5 py-2.5 rounded-xl btn-primary font-bold text-xs transition-colors shrink-0 flex items-center justify-center gap-1"
                   >
                     Apply Now
                     <ArrowRight className="w-3.5 h-3.5" />
@@ -311,7 +311,7 @@ export default function CareersPage() {
       {/* 4. WHY JOIN INNOVEXA SYSTEMS? */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center space-y-3 mb-12">
-          <h2 className="text-3xl font-black text-slate-900 tracking-tight">
+          <h2 className="section-title text-3xl font-black text-slate-900 tracking-tight">
             Why Join Innovexa Systems?
           </h2>
           <p className="text-sm text-slate-500 max-w-xl mx-auto">
@@ -354,7 +354,7 @@ export default function CareersPage() {
           ].map((item, idx) => (
             <div
               key={idx}
-              className="p-5 rounded-2xl border border-slate-100 bg-white hover:shadow-md transition-all space-y-2"
+              className="p-5 rounded-2xl soft-card border border-slate-100 bg-white hover:shadow-md transition-all space-y-2"
             >
               <div className="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center">
                 <item.icon className="w-5 h-5" />
@@ -395,7 +395,7 @@ export default function CareersPage() {
                 <h5 className="text-xs font-bold text-slate-900">Innovation Driven</h5>
               </div>
               <div className="p-4 rounded-xl bg-white border border-slate-200 text-center space-y-1">
-                <div className="w-8 h-8 rounded-full bg-teal-50 text-teal-600 mx-auto flex items-center justify-center">
+                <div className="w-8 h-8 rounded-full bg-blue-50 text-blue-600 mx-auto flex items-center justify-center">
                   <Heart className="w-4 h-4" />
                 </div>
                 <h5 className="text-xs font-bold text-slate-900">People-First Approach</h5>
@@ -436,7 +436,7 @@ export default function CareersPage() {
                     setResumeModalOpen(false);
                     setApplicationSubmitted(false);
                   }}
-                  className="px-5 py-2.5 rounded-xl bg-blue-600 text-white font-bold text-xs"
+                  className="px-5 py-2.5 rounded-xl btn-primary font-bold text-xs"
                 >
                   Done
                 </button>
@@ -543,7 +543,7 @@ export default function CareersPage() {
                 <button
                   type="submit"
                   disabled={pending}
-                  className="w-full py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs shadow-md transition-all disabled:opacity-60 flex items-center justify-center gap-2"
+                  className="w-full py-3 rounded-xl btn-primary font-bold text-xs transition-all disabled:opacity-60 flex items-center justify-center gap-2"
                 >
                   <Send className="w-3.5 h-3.5" />
                   {pending ? "Sending…" : "Submit Application"}

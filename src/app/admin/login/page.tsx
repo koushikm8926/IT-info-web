@@ -50,7 +50,7 @@ async function Login({ searchParams }: Pick<PageProps<"/admin/login">, "searchPa
       {/* A plain link: this must be a full page load, never a prefetch. */}
       <a
         href="/admin/login/google"
-        className="block w-full py-2.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm text-center"
+        className="block w-full py-2.5 rounded-lg btn-primary font-semibold text-sm text-center"
       >
         Sign in with Google
       </a>

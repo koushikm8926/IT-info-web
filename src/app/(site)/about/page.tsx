@@ -25,9 +25,9 @@ export default function AboutPage() {
   return (
     <div className="space-y-20 pb-20">
       {/* 1. HERO SECTION */}
-      <HeroReveal className="bg-gradient-to-b from-navy-900 via-navy-800 to-navy-900 text-white pt-16 pb-24 md:pt-20 md:pb-28 overflow-hidden">
+      <HeroReveal className="hero-light pt-16 pb-24 md:pt-20 md:pb-28 overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
-          <div className="text-xs font-semibold text-blue-300">
+          <div className="text-xs font-semibold text-slate-700">
             <Link href="/" className="hover:underline">
               Home
             </Link>{" "}
@@ -36,16 +36,16 @@ export default function AboutPage() {
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             <div className="lg:col-span-7 space-y-4">
-              <h1 className="text-4xl sm:text-5xl font-black tracking-tight text-white leading-tight">
+              <h1 className="text-4xl sm:text-5xl font-black tracking-tight text-slate-900 leading-tight">
                 About Us
               </h1>
-              <p className="text-base sm:text-lg text-slate-300 font-normal leading-relaxed max-w-2xl">
+              <p className="text-base sm:text-lg text-slate-600 font-normal leading-relaxed max-w-2xl">
                 A technology company delivering IT services, consulting, talent
                 solutions and quality education to build a future-ready workforce.
               </p>
             </div>
             <div className="lg:col-span-5">
-              <div className="rounded-2xl overflow-hidden border border-white/20 shadow-2xl">
+              <div className="rounded-2xl overflow-hidden border border-white shadow-xl shadow-blue-900/15">
                 <Image
                   src="/images/hero-building.jpg"
                   alt="Innovexa Systems Modern Headquarters"
@@ -68,7 +68,7 @@ export default function AboutPage() {
               <span className="text-xs font-bold uppercase tracking-wider text-blue-600 block">
                 Our Company
               </span>
-              <h2 className="text-3xl font-black text-slate-900 tracking-tight">
+              <h2 className="section-title text-3xl font-black text-slate-900 tracking-tight">
                 Innovexa Systems
               </h2>
               <div className="text-sm font-semibold text-blue-600">
@@ -102,7 +102,7 @@ export default function AboutPage() {
               </div>
 
               <div className="p-4 rounded-xl border border-slate-100 bg-slate-50 space-y-2">
-                <Users2 className="w-6 h-6 text-teal-600" />
+                <Users2 className="w-6 h-6 text-blue-600" />
                 <h4 className="text-sm font-bold text-slate-900">
                   IT Staffing & Recruitment
                 </h4>
@@ -112,7 +112,7 @@ export default function AboutPage() {
               </div>
 
               <div className="p-4 rounded-xl border border-slate-100 bg-slate-50 space-y-2">
-                <GraduationCap className="w-6 h-6 text-amber-600" />
+                <GraduationCap className="w-6 h-6 text-blue-600" />
                 <h4 className="text-sm font-bold text-slate-900">
                   Innovexa Edutech
                 </h4>
@@ -139,7 +139,7 @@ export default function AboutPage() {
             </div>
 
             <div className="flex items-start gap-4">
-              <div className="p-3 rounded-xl bg-sky-50 text-sky-600 shrink-0">
+              <div className="p-3 rounded-xl bg-blue-50 text-blue-600 shrink-0">
                 <TrendingUp className="w-5 h-5" />
               </div>
               <div className="space-y-1">
@@ -170,7 +170,7 @@ export default function AboutPage() {
       {/* 3. COMPANY HIGHLIGHTS */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center space-y-3 mb-12">
-          <h2 className="text-3xl font-black text-slate-900 tracking-tight">
+          <h2 className="section-title text-3xl font-black text-slate-900 tracking-tight">
             Company Highlights
           </h2>
         </div>
@@ -185,7 +185,7 @@ export default function AboutPage() {
           ].map((item, idx) => (
             <div
               key={idx}
-              className="p-5 rounded-2xl border border-slate-100 bg-white hover:shadow-md transition-all text-center space-y-2"
+              className="p-5 rounded-2xl soft-card border border-slate-100 bg-white hover:shadow-md transition-all text-center space-y-2"
             >
               <item.icon className="w-6 h-6 text-blue-600 mx-auto" />
               <h4 className="text-xs font-bold text-slate-800">{item.label}</h4>
@@ -239,7 +239,7 @@ export default function AboutPage() {
       {/* 5. OUR APPROACH */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center space-y-3 mb-12">
-          <h2 className="text-3xl font-black text-slate-900 tracking-tight">
+          <h2 className="section-title text-3xl font-black text-slate-900 tracking-tight">
             Our Approach
           </h2>
         </div>
@@ -253,7 +253,7 @@ export default function AboutPage() {
           ].map((item, idx) => (
             <div
               key={idx}
-              className="p-6 rounded-2xl border border-slate-100 bg-white hover:shadow-md transition-all text-center space-y-3"
+              className="p-6 rounded-2xl soft-card border border-slate-100 bg-white hover:shadow-md transition-all text-center space-y-3"
             >
               <div className="w-12 h-12 rounded-xl bg-blue-50 text-blue-600 mx-auto flex items-center justify-center">
                 <item.icon className="w-6 h-6" />
@@ -269,7 +269,7 @@ export default function AboutPage() {
 
       {/* 6. BOTTOM BANNER */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="rounded-3xl bg-gradient-to-r from-blue-700 via-blue-800 to-navy-900 text-white p-8 md:p-12 shadow-2xl flex flex-col md:flex-row items-center justify-between gap-6">
+        <div className="rounded-3xl cta-band p-8 md:p-12 shadow-2xl flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="space-y-2 max-w-xl">
             <h3 className="text-2xl font-black tracking-tight">
               Let&apos;s Build Something Meaningful Together
@@ -280,7 +280,7 @@ export default function AboutPage() {
           </div>
           <Link
             href="/contact"
-            className="px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs shadow-md transition-all shrink-0"
+            className="px-6 py-3 rounded-xl btn-white font-bold text-xs transition-all shrink-0"
           >
             Contact Us →
           </Link>

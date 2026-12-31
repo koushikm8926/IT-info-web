@@ -95,9 +95,9 @@ export default function ServicesPage() {
   return (
     <div className="space-y-20 pb-20">
       {/* 1. HERO SECTION */}
-      <HeroReveal className="bg-gradient-to-b from-navy-900 via-navy-800 to-navy-900 text-white pt-16 pb-24 md:pt-20 md:pb-28 overflow-hidden">
+      <HeroReveal className="hero-light pt-16 pb-24 md:pt-20 md:pb-28 overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
-          <div className="text-xs font-semibold text-blue-300">
+          <div className="text-xs font-semibold text-slate-700">
             <Link href="/" className="hover:underline">
               Home
             </Link>{" "}
@@ -106,10 +106,10 @@ export default function ServicesPage() {
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             <div className="lg:col-span-7 space-y-5">
-              <h1 className="text-4xl sm:text-5xl font-black tracking-tight text-white leading-tight">
+              <h1 className="text-4xl sm:text-5xl font-black tracking-tight text-slate-900 leading-tight">
                 IT Services
               </h1>
-              <p className="text-base sm:text-lg text-slate-300 font-normal leading-relaxed max-w-2xl">
+              <p className="text-base sm:text-lg text-slate-600 font-normal leading-relaxed max-w-2xl">
                 Innovexa provides end-to-end technology services for businesses,
                 from custom software and applications to cloud, DevOps, testing,
                 support, and outsourcing.
@@ -117,14 +117,14 @@ export default function ServicesPage() {
               <div className="flex flex-wrap gap-4 pt-2">
                 <a
                   href="#enquiry"
-                  className="px-6 py-3.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-semibold text-sm shadow-lg shadow-blue-600/30 transition-all flex items-center gap-2"
+                  className="px-6 py-3.5 rounded-xl btn-primary font-semibold text-sm transition-all flex items-center gap-2"
                 >
                   Submit a Service Enquiry
                   <ArrowRight className="w-4 h-4" />
                 </a>
                 <Link
                   href="/contact"
-                  className="px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white font-semibold text-sm transition-all"
+                  className="px-6 py-3.5 rounded-xl btn-outline font-semibold text-sm transition-all"
                 >
                   Discuss Your Project
                 </Link>
@@ -133,7 +133,7 @@ export default function ServicesPage() {
 
             {/* 3D Isometric Services Image */}
             <div className="lg:col-span-5 relative">
-              <div className="rounded-2xl overflow-hidden border border-white/20 shadow-2xl group">
+              <div className="rounded-2xl overflow-hidden border border-white shadow-xl shadow-blue-900/15 group">
                 <Image
                   src="/images/hero-services.jpg"
                   alt="3D Cloud and Software Architecture Services"
@@ -165,7 +165,7 @@ export default function ServicesPage() {
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
             {[
               { label: "Custom Development", icon: Code2, color: "text-blue-600" },
-              { label: "Cloud Enablement", icon: Cloud, color: "text-sky-600" },
+              { label: "Cloud Enablement", icon: Cloud, color: "text-blue-600" },
               { label: "Quality Engineering", icon: ShieldCheck, color: "text-emerald-600" },
               { label: "Ongoing Support", icon: Wrench, color: "text-indigo-600" },
             ].map((pillar, idx) => (
@@ -182,10 +182,10 @@ export default function ServicesPage() {
       </section>
 
       {/* 3. OUR IT SERVICE OFFERINGS (8 CARDS) */}
-      <section className="bg-slate-100 py-16">
+      <section className="bg-blue-50/70 py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center space-y-3 mb-12">
-            <h2 className="text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight">
+            <h2 className="section-title text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight">
               Our IT Service Offerings
             </h2>
             <p className="text-base sm:text-lg text-slate-600 max-w-2xl mx-auto">
@@ -208,7 +208,7 @@ export default function ServicesPage() {
                 title: "Web & Mobile App Development",
                 desc: "High-performance iOS, Android, and cross-platform native mobile and web applications with exceptional UX.",
                 icon: Tablet,
-                color: "text-teal-700 bg-teal-100",
+                color: "text-blue-700 bg-blue-100",
               },
               {
                 id: "cloud",
@@ -222,7 +222,7 @@ export default function ServicesPage() {
                 title: "AI & Data Engineering",
                 desc: "Generative AI integration, machine learning models, predictive analytics, intelligent automation, and data pipelines.",
                 icon: Cpu,
-                color: "text-purple-700 bg-purple-100",
+                color: "text-indigo-700 bg-indigo-100",
               },
               {
                 id: "devops",
@@ -243,14 +243,14 @@ export default function ServicesPage() {
                 title: "Application Modernization",
                 desc: "Transforming legacy systems into scalable, cloud-native microservices, optimizing old codebases for modern scale.",
                 icon: Repeat,
-                color: "text-amber-700 bg-amber-100",
+                color: "text-blue-700 bg-blue-100",
               },
               {
                 id: "support",
                 title: "Managed IT Support & Maintenance",
                 desc: "24/7 proactive monitoring, SLA-backed system maintenance, security patching, cloud management, and post-launch support.",
                 icon: Headset,
-                color: "text-cyan-700 bg-cyan-100",
+                color: "text-blue-700 bg-blue-100",
               },
             ].map((service) => (
               <div
@@ -287,7 +287,7 @@ export default function ServicesPage() {
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="rounded-3xl border border-slate-200 bg-slate-50 p-6 md:p-10">
           <div className="mb-8">
-            <h2 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
+            <h2 className="section-title text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
               Technology Solutions Aligned to Business Goals
             </h2>
             <p className="text-xs text-slate-500 mt-1">
@@ -364,7 +364,7 @@ export default function ServicesPage() {
       {/* 5. HOW WE WORK WITH CLIENTS */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center space-y-3 mb-12">
-          <h2 className="text-3xl font-black text-slate-900 tracking-tight">
+          <h2 className="section-title text-3xl font-black text-slate-900 tracking-tight">
             How We Work with Clients
           </h2>
           <p className="text-sm text-slate-500 max-w-xl mx-auto">
@@ -397,7 +397,7 @@ export default function ServicesPage() {
           ].map((item, idx) => (
             <div
               key={idx}
-              className="p-5 rounded-2xl border border-slate-100 bg-white hover:shadow-md transition-all text-center space-y-3"
+              className="p-5 rounded-2xl soft-card border border-slate-100 bg-white hover:shadow-md transition-all text-center space-y-3"
             >
               <div className="w-12 h-12 rounded-xl bg-blue-50 text-blue-600 mx-auto flex items-center justify-center">
                 <item.icon className="w-6 h-6" />
@@ -414,7 +414,7 @@ export default function ServicesPage() {
       {/* 6. OUR DELIVERY APPROACH */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center space-y-3 mb-12">
-          <h2 className="text-3xl font-black text-slate-900 tracking-tight">
+          <h2 className="section-title text-3xl font-black text-slate-900 tracking-tight">
             Our Delivery Approach
           </h2>
           <p className="text-sm text-slate-500 max-w-xl mx-auto">
@@ -431,7 +431,7 @@ export default function ServicesPage() {
           ].map((item, idx) => (
             <div
               key={idx}
-              className="p-6 rounded-2xl border border-slate-100 bg-white shadow-xs relative space-y-3"
+              className="p-6 rounded-2xl soft-card border border-slate-100 bg-white shadow-xs relative space-y-3"
             >
               <div className="text-xs font-black text-blue-600 tracking-widest uppercase">
                 Step {item.step}
@@ -450,7 +450,7 @@ export default function ServicesPage() {
 
       {/* 7. CONTACT / ENQUIRY FORM */}
       <section id="enquiry" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="rounded-3xl bg-gradient-to-r from-blue-700 via-blue-800 to-navy-900 text-white p-8 md:p-12 shadow-2xl">
+        <div className="rounded-3xl cta-band p-8 md:p-12 shadow-2xl">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
             <div className="lg:col-span-5 space-y-4">
               <span className="text-xs font-bold uppercase tracking-wider text-blue-200">
@@ -568,7 +568,7 @@ export default function ServicesPage() {
                   <button
                     type="submit"
                     disabled={pending}
-                    className="w-full py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs shadow-md transition-all disabled:opacity-60 flex items-center justify-center gap-2"
+                    className="w-full py-3 rounded-xl btn-primary font-bold text-xs transition-all disabled:opacity-60 flex items-center justify-center gap-2"
                   >
                     <Send className="w-3.5 h-3.5" />
                     {pending ? "Sending…" : "Submit Enquiry"}

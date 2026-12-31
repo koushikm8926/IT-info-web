@@ -19,12 +19,12 @@ const COVERS: Record<string, { icon: LucideIcon; gradient: string }> = {
   "it-support": { icon: Headset, gradient: "from-slate-700 to-slate-500" },
   "ai-azure-devops": { icon: InfinityIcon, gradient: "from-blue-800 to-violet-600" },
   "agentic-ai": { icon: Bot, gradient: "from-indigo-900 to-purple-600" },
-  "snowflake-data-engineer": { icon: Snowflake, gradient: "from-sky-700 to-cyan-500" },
+  "snowflake-data-engineer": { icon: Snowflake, gradient: "from-blue-700 to-cyan-500" },
   "generative-ai": { icon: Sparkles, gradient: "from-violet-800 to-fuchsia-600" },
   "web-development": { icon: CodeXml, gradient: "from-navy-900 to-blue-600" },
   "java-full-stack": { icon: Coffee, gradient: "from-slate-800 to-orange-600" },
   "azure-devops": { icon: Cloud, gradient: "from-blue-900 to-sky-600" },
-  "azure-data-engineer": { icon: Database, gradient: "from-teal-800 to-cyan-600" },
+  "azure-data-engineer": { icon: Database, gradient: "from-blue-800 to-cyan-600" },
 };
 const DEFAULT_COVER = { icon: CodeXml, gradient: "from-navy-900 to-blue-600" };
 

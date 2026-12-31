@@ -85,9 +85,9 @@ export default function ConsultingPage() {
   return (
     <div className="space-y-20 pb-20">
       {/* 1. HERO SECTION */}
-      <HeroReveal className="bg-gradient-to-b from-navy-900 via-navy-800 to-navy-900 text-white pt-16 pb-24 md:pt-20 md:pb-28 overflow-hidden">
+      <HeroReveal className="hero-light pt-16 pb-24 md:pt-20 md:pb-28 overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
-          <div className="text-xs font-semibold text-blue-300">
+          <div className="text-xs font-semibold text-slate-700">
             <Link href="/" className="hover:underline">
               Home
             </Link>{" "}
@@ -96,24 +96,24 @@ export default function ConsultingPage() {
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             <div className="lg:col-span-7 space-y-5">
-              <h1 className="text-4xl sm:text-5xl font-black tracking-tight text-white leading-tight">
+              <h1 className="text-4xl sm:text-5xl font-black tracking-tight text-slate-900 leading-tight">
                 IT Consulting
               </h1>
-              <p className="text-base sm:text-lg text-slate-300 font-normal leading-relaxed max-w-2xl">
+              <p className="text-base sm:text-lg text-slate-600 font-normal leading-relaxed max-w-2xl">
                 Innovexa provides strategic technology consulting to help
                 businesses plan, modernize, optimize, and scale with confidence.
               </p>
               <div className="flex flex-wrap gap-4 pt-2">
                 <a
                   href="#consulting-form"
-                  className="px-6 py-3.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-semibold text-sm shadow-lg shadow-blue-600/30 transition-all flex items-center gap-2"
+                  className="px-6 py-3.5 rounded-xl btn-primary font-semibold text-sm transition-all flex items-center gap-2"
                 >
                   Discuss Your Requirements
                   <ArrowRight className="w-4 h-4" />
                 </a>
                 <a
                   href="#engagement-models"
-                  className="px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white font-semibold text-sm transition-all"
+                  className="px-6 py-3.5 rounded-xl btn-outline font-semibold text-sm transition-all"
                 >
                   Book a Consultation
                 </a>
@@ -122,7 +122,7 @@ export default function ConsultingPage() {
 
             {/* 3D Isometric Consulting Architecture Image */}
             <div className="lg:col-span-5 relative">
-              <div className="rounded-2xl overflow-hidden border border-white/20 shadow-2xl group">
+              <div className="rounded-2xl overflow-hidden border border-white shadow-xl shadow-blue-900/15 group">
                 <Image
                   src="/images/hero-consulting.jpg"
                   alt="Enterprise IT Consulting and Digital Transformation Architecture"
@@ -158,8 +158,8 @@ export default function ConsultingPage() {
             {[
               { label: "Strategy", sub: "Align technology with business goals", icon: Compass, color: "text-blue-600" },
               { label: "Architecture", sub: "Design scalable, reliable, future-ready solutions", icon: Layers, color: "text-indigo-600" },
-              { label: "Transformation", sub: "Drive modernization and business change", icon: RefreshCw, color: "text-teal-600" },
-              { label: "Optimization", sub: "Improve performance, efficiency, and overall value", icon: TrendingUp, color: "text-amber-600" },
+              { label: "Transformation", sub: "Drive modernization and business change", icon: RefreshCw, color: "text-blue-600" },
+              { label: "Optimization", sub: "Improve performance, efficiency, and overall value", icon: TrendingUp, color: "text-blue-600" },
             ].map((pillar, idx) => (
               <div
                 key={idx}
@@ -177,7 +177,7 @@ export default function ConsultingPage() {
       {/* 3. OUR CONSULTING SERVICES (8 CARDS) */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center space-y-3 mb-12">
-          <h2 className="text-3xl font-black text-slate-900 tracking-tight">
+          <h2 className="section-title text-3xl font-black text-slate-900 tracking-tight">
             Our Consulting Services
           </h2>
           <p className="text-sm text-slate-500 max-w-xl mx-auto">
@@ -230,7 +230,7 @@ export default function ConsultingPage() {
           ].map((item, idx) => (
             <div
               key={idx}
-              className="p-5 rounded-2xl border border-slate-100 bg-white hover:border-blue-200 hover:shadow-md transition-all flex flex-col justify-between group"
+              className="p-5 rounded-2xl soft-card border border-slate-100 bg-white hover:border-blue-200 hover:shadow-md transition-all flex flex-col justify-between group"
             >
               <div className="space-y-3">
                 <div className="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center group-hover:scale-110 transition-transform">
@@ -261,7 +261,7 @@ export default function ConsultingPage() {
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="rounded-3xl border border-slate-200 bg-slate-50 p-6 md:p-10">
           <div className="mb-8">
-            <h2 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
+            <h2 className="section-title text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
               Consulting Excellence: Explore Our Service Focus
             </h2>
             <p className="text-xs text-slate-500 mt-1">
@@ -324,7 +324,7 @@ export default function ConsultingPage() {
       {/* 5. HOW WE ENGAGE */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center space-y-3 mb-12">
-          <h2 className="text-3xl font-black text-slate-900 tracking-tight">
+          <h2 className="section-title text-3xl font-black text-slate-900 tracking-tight">
             How We Engage
           </h2>
           <p className="text-sm text-slate-500 max-w-xl mx-auto">
@@ -342,7 +342,7 @@ export default function ConsultingPage() {
           ].map((item, idx) => (
             <div
               key={idx}
-              className="p-5 rounded-xl border border-slate-100 bg-white hover:shadow-md transition-all text-center space-y-2"
+              className="p-5 rounded-xl soft-card border border-slate-100 bg-white hover:shadow-md transition-all text-center space-y-2"
             >
               <div className="w-8 h-8 rounded-full bg-blue-100 text-blue-600 font-bold text-xs flex items-center justify-center mx-auto">
                 {idx + 1}
@@ -359,7 +359,7 @@ export default function ConsultingPage() {
       {/* 6. ENGAGEMENT MODELS */}
       <section id="engagement-models" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center space-y-3 mb-12">
-          <h2 className="text-3xl font-black text-slate-900 tracking-tight">
+          <h2 className="section-title text-3xl font-black text-slate-900 tracking-tight">
             Consulting Engagement Models
           </h2>
           <p className="text-sm text-slate-500 max-w-xl mx-auto">
@@ -377,7 +377,7 @@ export default function ConsultingPage() {
           ].map((model, idx) => (
             <div
               key={idx}
-              className="p-4 rounded-xl border border-slate-100 bg-white shadow-xs space-y-2"
+              className="p-4 rounded-xl soft-card border border-slate-100 bg-white shadow-xs space-y-2"
             >
               <FileCheck className="w-5 h-5 text-blue-600" />
               <h4 className="text-xs font-bold text-slate-900">{model.title}</h4>
@@ -391,7 +391,7 @@ export default function ConsultingPage() {
 
       {/* 7. CONSULTING ENQUIRY FORM */}
       <section id="consulting-form" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="rounded-3xl bg-gradient-to-r from-blue-700 via-blue-800 to-navy-900 text-white p-8 md:p-12 shadow-2xl">
+        <div className="rounded-3xl cta-band p-8 md:p-12 shadow-2xl">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
             <div className="lg:col-span-5 space-y-4">
               <span className="text-xs font-bold uppercase tracking-wider text-blue-200">
@@ -537,7 +537,7 @@ export default function ConsultingPage() {
                   <button
                     type="submit"
                     disabled={pending}
-                    className="w-full py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs shadow-md transition-all disabled:opacity-60 flex items-center justify-center gap-2"
+                    className="w-full py-3 rounded-xl btn-primary font-bold text-xs transition-all disabled:opacity-60 flex items-center justify-center gap-2"
                   >
                     <Send className="w-3.5 h-3.5" />
                     {pending ? "Sending…" : "Submit Consulting Enquiry"}

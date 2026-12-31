@@ -52,7 +52,7 @@ export function PriceRow({ course }: { course: CatalogCourse }) {
         <button
           disabled={pending}
           aria-label={`Save price for ${course.title}`}
-          className="px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 disabled:opacity-60 text-white text-sm font-semibold"
+          className="px-4 py-2 rounded-lg btn-primary disabled:opacity-60 text-sm font-semibold"
         >
           {pending ? "Saving…" : "Save"}
         </button>

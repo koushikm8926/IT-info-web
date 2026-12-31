@@ -13,11 +13,14 @@ import {
   Building2,
   UserCheck,
   FileSignature,
+  FileText,
+  Handshake,
   Send,
   PhoneCall,
 } from "lucide-react";
 import { SITE_DATA } from "@/data/site-data";
 import { HeroReveal } from "@/components/motion/HeroReveal";
+import { HiringIllustration } from "@/components/ui/HiringIllustration";
 import { FormStatus, useSubmission } from "@/components/forms/useSubmission";
 
 export default function StaffingPage() {
@@ -27,26 +30,27 @@ export default function StaffingPage() {
   return (
     <div className="space-y-20 pb-20">
       {/* 1. HERO SECTION */}
-      <HeroReveal className="bg-gradient-to-b from-navy-900 via-navy-800 to-navy-900 text-white pt-16 pb-20 overflow-hidden">
+      <HeroReveal className="hero-light pt-16 pb-20 overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
-          <div className="text-xs font-semibold text-blue-300">
+          <div className="text-xs font-semibold text-slate-700">
             <Link href="/" className="hover:underline">
               Home
             </Link>{" "}
             &gt; IT Staffing & Recruitment
           </div>
 
-          <div className="max-w-3xl space-y-4">
-            <span className="text-xs font-bold uppercase tracking-wider text-blue-300">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <div className="lg:col-span-7 space-y-4">
+            <span className="text-xs font-bold uppercase tracking-wider text-blue-600">
               IT Staffing & Recruitment
             </span>
-            <h1 className="text-4xl sm:text-5xl font-black tracking-tight text-white leading-tight">
+            <h1 className="text-4xl sm:text-5xl font-black tracking-tight text-slate-900 leading-tight">
               Hire the Right Talent.{" "}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-300 to-sky-300">
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-700 to-blue-500">
                 Build Stronger Teams.
               </span>
             </h1>
-            <p className="text-base sm:text-lg text-slate-300 font-normal leading-relaxed">
+            <p className="text-base sm:text-lg text-slate-600 font-normal leading-relaxed">
               End-to-end IT staffing and recruitment solutions to help businesses
               find, hire and scale the right technology talent — quickly,
               efficiently and reliably.
@@ -54,17 +58,21 @@ export default function StaffingPage() {
             <div className="flex flex-wrap gap-4 pt-2">
               <a
                 href="#hiring-form"
-                className="px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-semibold text-sm shadow-md transition-all"
+                className="px-6 py-3 rounded-xl btn-primary font-semibold text-sm transition-all"
               >
                 I&apos;m Hiring →
               </a>
               <Link
                 href="/careers"
-                className="px-6 py-3 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white font-semibold text-sm transition-all"
+                className="px-6 py-3 rounded-xl btn-outline font-semibold text-sm transition-all"
               >
                 I&apos;m Looking for a Job →
               </Link>
             </div>
+          </div>
+          <div data-hero-extra className="hidden lg:block lg:col-span-5">
+            <HiringIllustration className="w-full h-auto max-w-md ml-auto" />
+          </div>
           </div>
         </div>
       </HeroReveal>
@@ -75,7 +83,7 @@ export default function StaffingPage() {
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
             {[
               { label: "Access to Qualified Talent", icon: Users2, color: "text-blue-600" },
-              { label: "Faster Hiring Turnaround", icon: Zap, color: "text-sky-600" },
+              { label: "Faster Hiring Turnaround", icon: Zap, color: "text-blue-600" },
               { label: "Flexible Engagement Models", icon: Briefcase, color: "text-indigo-600" },
               { label: "Industry & Tech Expertise", icon: ShieldCheck, color: "text-emerald-600" },
             ].map((stat, idx) => (
@@ -95,7 +103,7 @@ export default function StaffingPage() {
       {/* 3. OUR STAFFING SERVICES (6 CARDS) */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center space-y-3 mb-12">
-          <h2 className="text-3xl font-black text-slate-900 tracking-tight">
+          <h2 className="section-title text-3xl font-black text-slate-900 tracking-tight">
             Our Staffing Services
           </h2>
           <p className="text-sm text-slate-500 max-w-xl mx-auto">
@@ -138,17 +146,19 @@ export default function StaffingPage() {
           ].map((service, idx) => (
             <div
               key={idx}
-              className="p-6 rounded-2xl border border-slate-100 bg-white hover:border-blue-200 hover:shadow-md transition-all space-y-3"
+              className="p-6 rounded-2xl soft-card border border-slate-100 bg-white hover:border-blue-200 hover:shadow-md transition-all flex items-start gap-4"
             >
-              <div className="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center">
-                <service.icon className="w-5 h-5" />
+              <div className="w-14 h-14 shrink-0 rounded-xl bg-blue-100 text-blue-600 flex items-center justify-center">
+                <service.icon className="w-7 h-7" />
               </div>
-              <h3 className="text-base font-bold text-slate-900">
-                {service.title}
-              </h3>
-              <p className="text-xs text-slate-500 leading-relaxed">
-                {service.desc}
-              </p>
+              <div className="space-y-1.5">
+                <h3 className="text-base font-bold text-slate-900">
+                  {service.title}
+                </h3>
+                <p className="text-sm text-slate-500 leading-relaxed">
+                  {service.desc}
+                </p>
+              </div>
             </div>
           ))}
         </div>
@@ -175,7 +185,7 @@ export default function StaffingPage() {
             <div>
               <a
                 href="#hiring-form"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs shadow-md transition-all"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl btn-primary font-bold text-xs transition-all"
               >
                 Submit Hiring Requirement
                 <ArrowRight className="w-4 h-4" />
@@ -200,7 +210,7 @@ export default function StaffingPage() {
             <div>
               <Link
                 href="/careers"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs shadow-md transition-all"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl btn-primary font-bold text-xs transition-all"
               >
                 View Open Positions
                 <ArrowRight className="w-4 h-4" />
@@ -213,7 +223,7 @@ export default function StaffingPage() {
       {/* 5. OUR HIRING PROCESS */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center space-y-3 mb-12">
-          <h2 className="text-3xl font-black text-slate-900 tracking-tight">
+          <h2 className="section-title text-3xl font-black text-slate-900 tracking-tight">
             Our Hiring Process
           </h2>
           <p className="text-sm text-slate-500 max-w-xl mx-auto">
@@ -223,15 +233,24 @@ export default function StaffingPage() {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {[
-            { step: "01", title: "Understand", desc: "Capture your exact hiring needs, project roadmap, and skill requirements." },
-            { step: "02", title: "Source & Shortlist", desc: "Identify, pre-screen, and technically shortlist the best candidates." },
-            { step: "03", title: "Interview & Select", desc: "Coordinate technical rounds and support your candidate selection." },
-            { step: "04", title: "Onboard & Support", desc: "Ensure smooth onboarding and provide ongoing operational check-ins." },
+            { step: "01", icon: FileText, title: "Understand", desc: "Capture your exact hiring needs, project roadmap, and skill requirements." },
+            { step: "02", icon: Search, title: "Source & Shortlist", desc: "Identify, pre-screen, and technically shortlist the best candidates." },
+            { step: "03", icon: UserCheck, title: "Interview & Select", desc: "Coordinate technical rounds and support your candidate selection." },
+            { step: "04", icon: Handshake, title: "Onboard & Support", desc: "Ensure smooth onboarding and provide ongoing operational check-ins." },
           ].map((item, idx) => (
             <div
               key={idx}
-              className="p-6 rounded-2xl border border-slate-100 bg-white shadow-xs space-y-3"
+              className="p-6 rounded-2xl soft-card border border-slate-100 bg-white relative text-center space-y-3"
             >
+              <div className="w-14 h-14 mx-auto rounded-xl bg-blue-100 text-blue-600 flex items-center justify-center">
+                <item.icon className="w-7 h-7" />
+              </div>
+              {idx < 3 && (
+                <ArrowRight
+                  aria-hidden="true"
+                  className="hidden lg:block absolute top-1/2 -right-[22px] -translate-y-1/2 w-5 h-5 text-blue-600"
+                />
+              )}
               <span className="text-xs font-black text-blue-600 tracking-widest uppercase">
                 Step {item.step}
               </span>
@@ -246,7 +265,7 @@ export default function StaffingPage() {
 
       {/* 6. HIRING REQUIREMENT FORM */}
       <section id="hiring-form" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="rounded-3xl bg-gradient-to-r from-blue-700 via-blue-800 to-navy-900 text-white p-8 md:p-12 shadow-2xl">
+        <div className="rounded-3xl cta-band p-8 md:p-12 shadow-2xl">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
             <div className="lg:col-span-5 space-y-4">
               <span className="text-xs font-bold uppercase tracking-wider text-blue-200">
@@ -358,7 +377,7 @@ export default function StaffingPage() {
                   <button
                     type="submit"
                     disabled={pending}
-                    className="w-full py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs shadow-md transition-all disabled:opacity-60 flex items-center justify-center gap-2"
+                    className="w-full py-3 rounded-xl btn-primary font-bold text-xs transition-all disabled:opacity-60 flex items-center justify-center gap-2"
                   >
                     <Send className="w-3.5 h-3.5" />
                     {pending ? "Sending…" : "Submit Hiring Requirement"}

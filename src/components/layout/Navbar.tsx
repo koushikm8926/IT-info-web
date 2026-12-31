@@ -178,27 +178,27 @@ export function Navbar() {
   return (
     <header className="sticky top-0 z-50 transition-all duration-300">
       {/* 1. TOP UTILITY BAR (Corporate Contact & Trust) */}
-      <div className="bg-navy-900 text-slate-300 text-[11px] border-b border-white/10 hidden lg:block">
+      <div className="bg-blue-50 text-slate-600 text-[11px] border-b border-slate-100 hidden lg:block">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex items-center justify-between">
           <div className="flex items-center space-x-6">
-            <span className="flex items-center gap-1.5 text-slate-300">
-              <MapPin className="w-3.5 h-3.5 text-blue-300" />
+            <span className="flex items-center gap-1.5 text-slate-600">
+              <MapPin className="w-3.5 h-3.5 text-blue-600" />
               <span>Bengaluru, India (HQ) • Serving Clients Globally</span>
             </span>
             <span className="flex items-center gap-1.5">
-              <Mail className="w-3.5 h-3.5 text-blue-300" />
+              <Mail className="w-3.5 h-3.5 text-blue-600" />
               <a
                 href={`mailto:${SITE_DATA.company.email}`}
-                className="hover:text-white transition-colors"
+                className="hover:text-blue-600 transition-colors"
               >
                 {SITE_DATA.company.email}
               </a>
             </span>
             <span className="flex items-center gap-1.5">
-              <Phone className="w-3.5 h-3.5 text-blue-300" />
+              <Phone className="w-3.5 h-3.5 text-blue-600" />
               <a
                 href={SITE_DATA.company.phoneHref}
-                className="hover:text-white transition-colors"
+                className="hover:text-blue-600 transition-colors"
               >
                 {SITE_DATA.company.phone}
               </a>
@@ -206,16 +206,16 @@ export function Navbar() {
           </div>
 
           <div className="flex items-center space-x-4">
-            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-blue-500/10 text-blue-300 font-medium text-[10px] border border-blue-400/20">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-white text-blue-700 font-medium text-[10px] border border-blue-200">
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
               Q4 2026 Batch Enrollment Open
             </span>
             <Link
               href="/careers"
-              className="hover:text-white transition-colors text-slate-300 flex items-center gap-1"
+              className="hover:text-blue-600 transition-colors text-slate-600 flex items-center gap-1"
             >
               We&apos;re Hiring Engineers
-              <ArrowRight className="w-3 h-3 text-blue-300" />
+              <ArrowRight className="w-3 h-3 text-blue-600" />
             </Link>
           </div>
         </div>
@@ -254,7 +254,7 @@ export function Navbar() {
                 href="/"
                 className={`px-3 py-2 text-xs font-bold rounded-lg transition-all ${
                   isActive("/") && pathname === "/"
-                    ? "text-blue-600 bg-blue-50/80"
+                    ? "text-blue-700 bg-blue-100"
                     : "text-slate-700 hover:text-blue-600 hover:bg-slate-50"
                 }`}
               >
@@ -265,7 +265,7 @@ export function Navbar() {
                 href="/about"
                 className={`px-3 py-2 text-xs font-bold rounded-lg transition-all ${
                   isActive("/about")
-                    ? "text-blue-600 bg-blue-50/80"
+                    ? "text-blue-700 bg-blue-100"
                     : "text-slate-700 hover:text-blue-600 hover:bg-slate-50"
                 }`}
               >
@@ -282,7 +282,7 @@ export function Navbar() {
                   href="/services"
                   className={`px-3 py-2 text-xs font-bold rounded-lg transition-all inline-flex items-center gap-1 ${
                     isActive("/services")
-                      ? "text-blue-600 bg-blue-50/80"
+                      ? "text-blue-700 bg-blue-100"
                       : "text-slate-700 hover:text-blue-600 hover:bg-slate-50"
                   }`}
                 >
@@ -334,7 +334,7 @@ export function Navbar() {
                   href="/consulting"
                   className={`px-3 py-2 text-xs font-bold rounded-lg transition-all inline-flex items-center gap-1 ${
                     isActive("/consulting")
-                      ? "text-blue-600 bg-blue-50/80"
+                      ? "text-blue-700 bg-blue-100"
                       : "text-slate-700 hover:text-blue-600 hover:bg-slate-50"
                   }`}
                 >
@@ -377,7 +377,7 @@ export function Navbar() {
                   href="/staffing"
                   className={`px-3 py-2 text-xs font-bold rounded-lg transition-all inline-flex items-center gap-1 ${
                     isActive("/staffing")
-                      ? "text-blue-600 bg-blue-50/80"
+                      ? "text-blue-700 bg-blue-100"
                       : "text-slate-700 hover:text-blue-600 hover:bg-slate-50"
                   }`}
                 >
@@ -391,13 +391,13 @@ export function Navbar() {
                       <Link
                         key={item.title}
                         href={item.href}
-                        className="p-3 rounded-xl hover:bg-teal-50/60 transition-all flex items-start gap-3 group/item border border-transparent hover:border-teal-100"
+                        className="p-3 rounded-xl hover:bg-blue-50/60 transition-all flex items-start gap-3 group/item border border-transparent hover:border-blue-100"
                       >
-                        <div className="w-8 h-8 rounded-lg bg-teal-50 text-teal-600 flex items-center justify-center shrink-0 group-hover/item:bg-teal-600 group-hover/item:text-white transition-colors">
+                        <div className="w-8 h-8 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center shrink-0 group-hover/item:bg-blue-600 group-hover/item:text-white transition-colors">
                           <item.icon className="w-4 h-4" />
                         </div>
                         <div>
-                          <div className="text-xs font-bold text-slate-900 group-hover/item:text-teal-600 transition-colors">
+                          <div className="text-xs font-bold text-slate-900 group-hover/item:text-blue-600 transition-colors">
                             {item.title}
                           </div>
                           <div className="text-[11px] text-slate-500 leading-tight mt-0.5">
@@ -420,8 +420,8 @@ export function Navbar() {
                   href="/edutech"
                   className={`px-3 py-2 text-xs font-bold rounded-lg transition-all inline-flex items-center gap-1 ${
                     isActive("/edutech")
-                      ? "text-amber-600 bg-amber-50/80"
-                      : "text-slate-700 hover:text-amber-600 hover:bg-slate-50"
+                      ? "text-blue-700 bg-blue-100"
+                      : "text-slate-700 hover:text-blue-600 hover:bg-slate-50"
                   }`}
                 >
                   Innovexa Edutech
@@ -430,7 +430,7 @@ export function Navbar() {
 
                 <div className="absolute -left-12 top-full invisible opacity-0 translate-y-2 scale-[0.98] origin-top-left group-hover:visible group-hover:opacity-100 group-hover:translate-y-0 group-hover:scale-100 group-focus-within:visible group-focus-within:opacity-100 group-focus-within:translate-y-0 group-focus-within:scale-100 w-[500px] pt-2 transition-[opacity,translate,scale,visibility] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]">
                   <div className="bg-white rounded-2xl shadow-2xl border border-slate-100 p-4 space-y-2">
-                    <div className="px-3 py-1 text-[11px] font-bold text-amber-600 uppercase tracking-wider flex items-center justify-between">
+                    <div className="px-3 py-1 text-[11px] font-bold text-blue-600 uppercase tracking-wider flex items-center justify-between">
                       <span>Live Project-Based Programs</span>
                       <span className="text-[10px] text-slate-400 lowercase">with placement support</span>
                     </div>
@@ -438,14 +438,14 @@ export function Navbar() {
                       <Link
                         key={item.title}
                         href={item.href}
-                        className="p-3 rounded-xl hover:bg-amber-50/60 transition-all flex items-start justify-between gap-3 group/item border border-transparent hover:border-amber-100"
+                        className="p-3 rounded-xl hover:bg-blue-50/60 transition-all flex items-start justify-between gap-3 group/item border border-transparent hover:border-blue-100"
                       >
                         <div className="flex items-start gap-3">
-                          <div className="w-8 h-8 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center shrink-0 group-hover/item:bg-amber-600 group-hover/item:text-white transition-colors">
+                          <div className="w-8 h-8 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center shrink-0 group-hover/item:bg-blue-600 group-hover/item:text-white transition-colors">
                             <item.icon className="w-4 h-4" />
                           </div>
                           <div>
-                            <div className="text-xs font-bold text-slate-900 group-hover/item:text-amber-600 transition-colors">
+                            <div className="text-xs font-bold text-slate-900 group-hover/item:text-blue-600 transition-colors">
                               {item.title}
                             </div>
                             <div className="text-[11px] text-slate-500 leading-tight mt-0.5">
@@ -453,7 +453,7 @@ export function Navbar() {
                             </div>
                           </div>
                         </div>
-                        <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-700">
+                        <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-blue-100 text-blue-700">
                           {item.badge}
                         </span>
                       </Link>
@@ -466,7 +466,7 @@ export function Navbar() {
                 href="/careers"
                 className={`px-3 py-2 text-xs font-bold rounded-lg transition-all ${
                   isActive("/careers")
-                    ? "text-blue-600 bg-blue-50/80"
+                    ? "text-blue-700 bg-blue-100"
                     : "text-slate-700 hover:text-blue-600 hover:bg-slate-50"
                 }`}
               >
@@ -478,7 +478,7 @@ export function Navbar() {
             <div className="hidden sm:flex items-center gap-3">
               <Link
                 href="/contact"
-                className="btn-sheen inline-flex items-center justify-center px-6 py-2.5 text-xs font-bold text-white bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 rounded-full shadow-md shadow-blue-600/20 hover:shadow-lg hover:shadow-blue-600/30 transition-[box-shadow,scale] duration-300 active:scale-[0.96] gap-1.5"
+                className="btn-sheen inline-flex items-center justify-center px-6 py-2.5 text-xs font-bold btn-primary rounded-xl transition-[box-shadow,scale] duration-300 active:scale-[0.96] gap-1.5"
               >
                 <span>Contact Us</span>
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -562,7 +562,7 @@ export function Navbar() {
             <Link
               href="/contact"
               onClick={() => setMobileMenuOpen(false)}
-              className="w-full inline-flex items-center justify-center px-5 py-3 text-sm font-bold text-white bg-blue-600 hover:bg-blue-700 rounded-xl shadow-md"
+              className="w-full inline-flex items-center justify-center px-5 py-3 text-sm font-bold btn-primary rounded-xl"
             >
               Contact Us →
             </Link>
