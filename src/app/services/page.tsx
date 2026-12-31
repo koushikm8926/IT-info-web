@@ -7,10 +7,7 @@ import { motion, AnimatePresence } from "motion/react";
 import { FadeIn, StaggerContainer, StaggerItem } from "@/components/ui/fade-in";
 import {
   Code2,
-  Smartphone,
-  Server,
   Cloud,
-  Layers,
   ShieldCheck,
   Wrench,
   Users2,
@@ -23,6 +20,11 @@ import {
   Send,
   Zap,
   Headphones,
+  Code,
+  Tablet,
+  Infinity as InfinityIcon,
+  Repeat,
+  Headset,
 } from "lucide-react";
 import { HeroReveal } from "@/components/motion/HeroReveal";
 
@@ -177,103 +179,105 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      {/* 3. OUR IT SERVICE OFFERINGS (9 CARDS) */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center space-y-3 mb-12">
-          <h2 className="text-3xl font-black text-slate-900 tracking-tight">
-            Our IT Service Offerings
-          </h2>
-          <p className="text-sm text-slate-500 max-w-xl mx-auto">
-            A comprehensive range of technology services to build, run and grow
-            your business applications.
-          </p>
-        </div>
+      {/* 3. OUR IT SERVICE OFFERINGS (8 CARDS) */}
+      <section className="bg-slate-100 py-16">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center space-y-3 mb-12">
+            <h2 className="text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight">
+              Our IT Service Offerings
+            </h2>
+            <p className="text-base sm:text-lg text-slate-600 max-w-2xl mx-auto">
+              Comprehensive end-to-end technology solutions to build, scale, and
+              transform your business.
+            </p>
+          </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {[
-            {
-              title: "Custom Software Development",
-              desc: "Build tailored, business-focused software solutions to address your unique requirements.",
-              icon: Code2,
-              color: "text-blue-600 bg-blue-50",
-            },
-            {
-              title: "Web & Mobile Application Development",
-              desc: "Develop modern, secure, and scalable web and mobile applications for your business.",
-              icon: Smartphone,
-              color: "text-sky-600 bg-sky-50",
-            },
-            {
-              title: "Java, Spring Boot & Microservices",
-              desc: "Build robust, scalable enterprise applications using Java, Spring Boot, and microservices.",
-              icon: Server,
-              color: "text-amber-600 bg-amber-50",
-            },
-            {
-              title: "Python Development",
-              desc: "Develop versatile, high-performance applications and automation solutions using Python.",
-              icon: Cpu,
-              color: "text-teal-600 bg-teal-50",
-            },
-            {
-              title: "Cloud Services (AWS, Azure & GCP)",
-              desc: "Design, build, and manage scalable, secure, and cost-efficient cloud solutions on AWS, Azure, and GCP.",
-              icon: Cloud,
-              color: "text-indigo-600 bg-indigo-50",
-            },
-            {
-              title: "DevOps & CI/CD",
-              desc: "Set up and optimize DevOps practices, CI/CD pipelines, and automation for faster, reliable releases.",
-              icon: Layers,
-              color: "text-purple-600 bg-purple-50",
-            },
-            {
-              title: "Software Testing & Automation",
-              desc: "Ensure high-quality, reliable software through comprehensive testing and automation.",
-              icon: ShieldCheck,
-              color: "text-rose-600 bg-rose-50",
-            },
-            {
-              title: "Application Maintenance & Support",
-              desc: "Keep your applications secure, stable, and up to date with proactive maintenance and ongoing support.",
-              icon: Wrench,
-              color: "text-cyan-600 bg-cyan-50",
-            },
-            {
-              title: "IT Outsourcing & Project Delivery",
-              desc: "Extend your technology capabilities with flexible outsourcing and end-to-end project delivery.",
-              icon: Users2,
-              color: "text-blue-600 bg-blue-50",
-            },
-          ].map((service, idx) => (
-            <div
-              key={idx}
-              className="p-6 rounded-2xl border border-slate-100 bg-white hover:border-blue-200 hover:shadow-lg transition-all flex flex-col justify-between group"
-            >
-              <div className="space-y-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {[
+              {
+                id: "custom",
+                title: "Custom Software Development",
+                desc: "Tailored enterprise platforms, API integrations, and robust custom software solutions built for your unique business needs.",
+                icon: Code,
+                color: "text-blue-700 bg-blue-100",
+              },
+              {
+                id: "web-mobile",
+                title: "Web & Mobile App Development",
+                desc: "High-performance iOS, Android, and cross-platform native mobile and web applications with exceptional UX.",
+                icon: Tablet,
+                color: "text-teal-700 bg-teal-100",
+              },
+              {
+                id: "cloud",
+                title: "Cloud Services (AWS, Azure, GCP)",
+                desc: "Scalable cloud architecture, cloud-native migration, cost optimization, and multi-cloud infrastructure management.",
+                icon: Cloud,
+                color: "text-blue-700 bg-blue-100",
+              },
+              {
+                id: "ai",
+                title: "AI & Data Engineering",
+                desc: "Generative AI integration, machine learning models, predictive analytics, intelligent automation, and data pipelines.",
+                icon: Cpu,
+                color: "text-purple-700 bg-purple-100",
+              },
+              {
+                id: "devops",
+                title: "DevOps & CI/CD Pipelines",
+                desc: "Automated CI/CD pipelines, containerization with Kubernetes & Docker, infrastructure as code, and fast release cycles.",
+                icon: InfinityIcon,
+                color: "text-violet-700 bg-violet-100",
+              },
+              {
+                id: "qa",
+                title: "QA & Software Testing",
+                desc: "Comprehensive manual & automated testing, performance testing, security audits, and continuous quality assurance.",
+                icon: ShieldCheck,
+                color: "text-green-700 bg-green-100",
+              },
+              {
+                id: "modernization",
+                title: "Application Modernization",
+                desc: "Transforming legacy systems into scalable, cloud-native microservices, optimizing old codebases for modern scale.",
+                icon: Repeat,
+                color: "text-amber-700 bg-amber-100",
+              },
+              {
+                id: "support",
+                title: "Managed IT Support & Maintenance",
+                desc: "24/7 proactive monitoring, SLA-backed system maintenance, security patching, cloud management, and post-launch support.",
+                icon: Headset,
+                color: "text-cyan-700 bg-cyan-100",
+              },
+            ].map((service) => (
+              <div
+                key={service.id}
+                id={service.id}
+                className="p-6 rounded-xl border border-slate-200 bg-white shadow-sm hover:border-blue-200 hover:shadow-lg transition-all flex flex-col"
+              >
                 <div
-                  className={`w-12 h-12 rounded-xl flex items-center justify-center ${service.color} shadow-xs group-hover:scale-110 transition-transform`}
+                  className={`w-12 h-12 rounded-full flex items-center justify-center ${service.color}`}
                 >
-                  <service.icon className="w-6 h-6" />
+                  <service.icon className="w-6 h-6" aria-hidden="true" />
                 </div>
-                <h3 className="text-base font-bold text-slate-900 group-hover:text-blue-600 transition-colors">
+                <h3 className="mt-4 text-lg leading-snug font-semibold text-slate-900">
                   {service.title}
                 </h3>
-                <p className="text-xs text-slate-500 leading-relaxed">
+                <p className="mt-2 text-sm text-slate-600 leading-relaxed">
                   {service.desc}
                 </p>
-              </div>
-              <div className="pt-4">
                 <a
                   href="#enquiry"
-                  className="inline-flex items-center gap-1.5 text-xs font-bold text-blue-600 hover:text-blue-700"
+                  aria-label={`Explore Service: ${service.title}`}
+                  className="arrow-nudge mt-auto pt-6 inline-flex items-center gap-2 self-start text-sm font-semibold text-blue-900 hover:text-blue-600 transition-colors"
                 >
-                  Learn More
-                  <ArrowRight className="w-3.5 h-3.5" />
+                  Explore Service
+                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
                 </a>
               </div>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
       </section>
 
