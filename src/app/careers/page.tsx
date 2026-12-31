@@ -57,7 +57,7 @@ export default function CareersPage() {
   return (
     <div className="space-y-20 pb-20">
       {/* 1. HERO SECTION */}
-      <HeroReveal className="bg-gradient-to-b from-[#061737] via-[#092252] to-[#04122d] text-white pt-16 pb-20 overflow-hidden">
+      <HeroReveal className="bg-gradient-to-b from-navy-900 via-navy-800 to-navy-900 text-white pt-16 pb-20 overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
           <div className="text-xs font-semibold text-blue-300">
             <Link href="/" className="hover:underline">
@@ -69,7 +69,7 @@ export default function CareersPage() {
           <div className="max-w-3xl space-y-4">
             <h1 className="text-4xl sm:text-5xl font-black tracking-tight text-white leading-tight">
               Build Your Career with{" "}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-sky-300 to-indigo-300">
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-300 via-sky-300 to-indigo-300">
                 Innovexa Systems
               </span>
             </h1>

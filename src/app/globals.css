@@ -1,14 +1,17 @@
 @import "tailwindcss";
 @import "lenis/dist/lenis.css";
 
+/* Brand navy: change these two values to retune every dark surface on the site. */
+@theme {
+  --color-navy-900: #12336b;
+  --color-navy-800: #17407f;
+}
+
 @layer base {
   :root {
     --primary: #0052ff;
     --primary-hover: #0045db;
     --primary-dark: #0a192f;
-    --navy-950: #061226;
-    --navy-900: #0a1b38;
-    --navy-800: #102a54;
     --background: #ffffff;
     --foreground: #0f172a;
     --muted: #f8fafc;

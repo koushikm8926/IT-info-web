@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
@@ -177,15 +178,15 @@ export function Navbar() {
   return (
     <header className="sticky top-0 z-50 transition-all duration-300">
       {/* 1. TOP UTILITY BAR (Corporate Contact & Trust) */}
-      <div className="bg-[#061226] text-slate-300 text-[11px] border-b border-slate-800/80 hidden lg:block">
+      <div className="bg-navy-900 text-slate-300 text-[11px] border-b border-white/10 hidden lg:block">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex items-center justify-between">
           <div className="flex items-center space-x-6">
-            <span className="flex items-center gap-1.5 text-slate-400">
-              <MapPin className="w-3.5 h-3.5 text-blue-400" />
+            <span className="flex items-center gap-1.5 text-slate-300">
+              <MapPin className="w-3.5 h-3.5 text-blue-300" />
               <span>Bengaluru, India (HQ) • Serving Clients Globally</span>
             </span>
             <span className="flex items-center gap-1.5">
-              <Mail className="w-3.5 h-3.5 text-blue-400" />
+              <Mail className="w-3.5 h-3.5 text-blue-300" />
               <a
                 href={`mailto:${SITE_DATA.company.email}`}
                 className="hover:text-white transition-colors"
@@ -194,7 +195,7 @@ export function Navbar() {
               </a>
             </span>
             <span className="flex items-center gap-1.5">
-              <Phone className="w-3.5 h-3.5 text-blue-400" />
+              <Phone className="w-3.5 h-3.5 text-blue-300" />
               <a
                 href={`tel:${SITE_DATA.company.phone}`}
                 className="hover:text-white transition-colors"
@@ -205,16 +206,16 @@ export function Navbar() {
           </div>
 
           <div className="flex items-center space-x-4">
-            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-blue-500/10 text-blue-400 font-medium text-[10px] border border-blue-400/20">
+            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-blue-500/10 text-blue-300 font-medium text-[10px] border border-blue-400/20">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
               Q4 2026 Batch Enrollment Open
             </span>
             <Link
               href="/careers"
-              className="hover:text-white transition-colors text-slate-400 flex items-center gap-1"
+              className="hover:text-white transition-colors text-slate-300 flex items-center gap-1"
             >
               We&apos;re Hiring Engineers
-              <ArrowRight className="w-3 h-3 text-blue-400" />
+              <ArrowRight className="w-3 h-3 text-blue-300" />
             </Link>
           </div>
         </div>
@@ -231,21 +232,20 @@ export function Navbar() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-20">
             {/* Logo */}
-            <Link href="/" className="flex items-center gap-3.5 group">
-              <div className="w-11 h-11 rounded-xl bg-gradient-to-tr from-blue-700 via-blue-600 to-indigo-600 flex items-center justify-center text-white shadow-md shadow-blue-500/20 group-hover:scale-105 transition-all duration-300">
-                <span className="font-black text-xl tracking-wider">IX</span>
-              </div>
-              <div className="flex flex-col">
-                <span className="text-xl font-black tracking-tight text-slate-900 group-hover:text-blue-600 transition-colors">
-                  INNOVEXA
-                </span>
-                <span className="text-[10px] tracking-widest font-bold text-blue-600 -mt-1 uppercase">
-                  SYSTEMS
-                </span>
-                <span className="hidden sm:block text-[10px] text-slate-400 font-medium">
-                  Your Requirements. Our Solutions.
-                </span>
-              </div>
+            <Link href="/" className="flex items-center gap-3.5 shrink-0">
+              <Image
+                src="/images/logo.png"
+                alt="Innovexa Systems"
+                width={564}
+                height={400}
+                priority
+                className="h-16 w-auto"
+              />
+              <span className="hidden sm:block border-l border-slate-200 pl-3.5 text-[10px] leading-relaxed text-slate-500 font-medium">
+                Your Requirements.
+                <br />
+                Our Solutions.
+              </span>
             </Link>
 
             {/* Desktop Navigation Links with Mega-Menus */}

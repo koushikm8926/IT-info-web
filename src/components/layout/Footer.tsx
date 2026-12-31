@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import {
   MapPin,
@@ -21,13 +22,13 @@ export function Footer() {
   const [subDone, setSubDone] = useState(false);
 
   return (
-    <footer className="bg-[#061226] text-white border-t border-slate-800">
+    <footer className="bg-navy-900 text-white border-t border-white/10">
       {/* 1. TOP NEWSLETTER & ENTERPRISE CONTACT STRIP */}
-      <div className="border-b border-slate-800/80 bg-[#091a36]/60">
+      <div className="border-b border-white/10 bg-navy-800/60">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-6 space-y-2">
-              <span className="text-[11px] font-bold tracking-widest text-blue-400 uppercase">
+              <span className="text-[11px] font-bold tracking-widest text-blue-300 uppercase">
                 Stay Ahead in Technology
               </span>
               <h3 className="text-xl sm:text-2xl font-black text-white tracking-tight">
@@ -58,7 +59,7 @@ export function Footer() {
                     value={emailSub}
                     onChange={(e) => setEmailSub(e.target.value)}
                     placeholder="Enter your corporate or personal email"
-                    className="flex-1 px-4 py-3 rounded-xl bg-slate-900/80 border border-slate-700 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-blue-500"
+                    className="flex-1 px-4 py-3 rounded-xl bg-white/10 border border-white/20 text-xs text-white placeholder-slate-300 focus:outline-none focus:border-blue-500"
                   />
                   <button
                     type="submit"
@@ -79,23 +80,19 @@ export function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10">
           {/* Company Brand Column */}
           <div className="lg:col-span-1 space-y-4">
-            <Link href="/" className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-blue-700 to-indigo-600 flex items-center justify-center text-white shadow-md">
-                <span className="font-black text-xl tracking-wider">IX</span>
-              </div>
-              <div>
-                <span className="text-xl font-black tracking-tight text-white block">
-                  INNOVEXA
-                </span>
-                <span className="text-[10px] tracking-widest font-bold text-blue-400 uppercase block -mt-1">
-                  SYSTEMS
-                </span>
-              </div>
+            <Link href="/" className="inline-block">
+              <Image
+                src="/images/logo-white.png"
+                alt="Innovexa Systems"
+                width={564}
+                height={400}
+                className="h-24 w-auto"
+              />
             </Link>
             <p className="text-xs font-semibold text-blue-300">
               {SITE_DATA.company.tagline}
             </p>
-            <p className="text-xs text-slate-400 leading-relaxed">
+            <p className="text-xs text-slate-300 leading-relaxed">
               A multi-vertical technology company delivering IT services, consulting, staffing and industry-focused education under one roof.
             </p>
 
@@ -105,7 +102,7 @@ export function Footer() {
                 href="https://linkedin.com"
                 target="_blank"
                 rel="noreferrer"
-                className="w-8 h-8 rounded-lg bg-slate-800/80 hover:bg-blue-600 flex items-center justify-center text-slate-300 hover:text-white transition-all"
+                className="w-8 h-8 rounded-lg bg-white/10 hover:bg-blue-600 flex items-center justify-center text-slate-300 hover:text-white transition-all"
                 aria-label="LinkedIn"
               >
                 <svg className="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
@@ -116,7 +113,7 @@ export function Footer() {
                 href="https://youtube.com"
                 target="_blank"
                 rel="noreferrer"
-                className="w-8 h-8 rounded-lg bg-slate-800/80 hover:bg-blue-600 flex items-center justify-center text-slate-300 hover:text-white transition-all"
+                className="w-8 h-8 rounded-lg bg-white/10 hover:bg-blue-600 flex items-center justify-center text-slate-300 hover:text-white transition-all"
                 aria-label="YouTube"
               >
                 <svg className="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
@@ -127,7 +124,7 @@ export function Footer() {
                 href="https://twitter.com"
                 target="_blank"
                 rel="noreferrer"
-                className="w-8 h-8 rounded-lg bg-slate-800/80 hover:bg-blue-600 flex items-center justify-center text-slate-300 hover:text-white transition-all"
+                className="w-8 h-8 rounded-lg bg-white/10 hover:bg-blue-600 flex items-center justify-center text-slate-300 hover:text-white transition-all"
                 aria-label="Twitter / X"
               >
                 <svg className="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
@@ -144,23 +141,23 @@ export function Footer() {
             </h4>
             <ul className="space-y-2.5 text-xs text-slate-300">
               <li>
-                <Link href="/" className="hover:text-blue-400 transition-colors">
+                <Link href="/" className="hover:text-blue-300 transition-colors">
                   Home Overview
                 </Link>
               </li>
               <li>
-                <Link href="/about" className="hover:text-blue-400 transition-colors">
+                <Link href="/about" className="hover:text-blue-300 transition-colors">
                   About Us &amp; Leadership
                 </Link>
               </li>
               <li>
-                <Link href="/careers" className="hover:text-blue-400 transition-colors flex items-center gap-1.5">
+                <Link href="/careers" className="hover:text-blue-300 transition-colors flex items-center gap-1.5">
                   <span>Careers</span>
                   <span className="px-1.5 py-0.5 rounded text-[10px] font-bold bg-blue-500/20 text-blue-300 border border-blue-400/30">Hiring</span>
                 </Link>
               </li>
               <li>
-                <Link href="/contact" className="hover:text-blue-400 transition-colors">
+                <Link href="/contact" className="hover:text-blue-300 transition-colors">
                   Contact &amp; Enquiries
                 </Link>
               </li>
@@ -174,22 +171,22 @@ export function Footer() {
             </h4>
             <ul className="space-y-2.5 text-xs text-slate-300">
               <li>
-                <Link href="/services" className="hover:text-blue-400 transition-colors">
+                <Link href="/services" className="hover:text-blue-300 transition-colors">
                   IT Services &amp; Development
                 </Link>
               </li>
               <li>
-                <Link href="/consulting" className="hover:text-blue-400 transition-colors">
+                <Link href="/consulting" className="hover:text-blue-300 transition-colors">
                   Strategic IT Consulting
                 </Link>
               </li>
               <li>
-                <Link href="/staffing" className="hover:text-blue-400 transition-colors">
+                <Link href="/staffing" className="hover:text-blue-300 transition-colors">
                   IT Staffing &amp; Recruitment
                 </Link>
               </li>
               <li>
-                <Link href="/edutech" className="hover:text-blue-400 transition-colors">
+                <Link href="/edutech" className="hover:text-blue-300 transition-colors">
                   Innovexa Edutech Programs
                 </Link>
               </li>
@@ -203,22 +200,22 @@ export function Footer() {
             </h4>
             <ul className="space-y-2.5 text-xs text-slate-300">
               <li>
-                <Link href="/edutech#batches" className="hover:text-blue-400 transition-colors">
+                <Link href="/edutech#batches" className="hover:text-blue-300 transition-colors">
                   Upcoming Batches
                 </Link>
               </li>
               <li>
-                <Link href="/privacy" className="hover:text-blue-400 transition-colors">
+                <Link href="/privacy" className="hover:text-blue-300 transition-colors">
                   Privacy Policy
                 </Link>
               </li>
               <li>
-                <Link href="/terms" className="hover:text-blue-400 transition-colors">
+                <Link href="/terms" className="hover:text-blue-300 transition-colors">
                   Terms of Service
                 </Link>
               </li>
               <li>
-                <Link href="/cancellation" className="hover:text-blue-400 transition-colors">
+                <Link href="/cancellation" className="hover:text-blue-300 transition-colors">
                   Cancellation &amp; Refund Policy
                 </Link>
               </li>
@@ -232,29 +229,29 @@ export function Footer() {
             </h4>
             <ul className="space-y-3 text-xs text-slate-300">
               <li className="flex items-start gap-2.5">
-                <MapPin className="w-4 h-4 text-blue-400 shrink-0 mt-0.5" />
+                <MapPin className="w-4 h-4 text-blue-300 shrink-0 mt-0.5" />
                 <span>{SITE_DATA.company.location}</span>
               </li>
               <li className="flex items-center gap-2.5">
-                <Mail className="w-4 h-4 text-blue-400 shrink-0" />
+                <Mail className="w-4 h-4 text-blue-300 shrink-0" />
                 <a
                   href={`mailto:${SITE_DATA.company.email}`}
-                  className="hover:text-blue-400 transition-colors"
+                  className="hover:text-blue-300 transition-colors"
                 >
                   {SITE_DATA.company.email}
                 </a>
               </li>
               <li className="flex items-center gap-2.5">
-                <Phone className="w-4 h-4 text-blue-400 shrink-0" />
+                <Phone className="w-4 h-4 text-blue-300 shrink-0" />
                 <a
                   href={`tel:${SITE_DATA.company.phone}`}
-                  className="hover:text-blue-400 transition-colors"
+                  className="hover:text-blue-300 transition-colors"
                 >
                   {SITE_DATA.company.phone}
                 </a>
               </li>
               <li className="flex items-center gap-2.5">
-                <Clock className="w-4 h-4 text-blue-400 shrink-0" />
+                <Clock className="w-4 h-4 text-blue-300 shrink-0" />
                 <span>{SITE_DATA.company.hours}</span>
               </li>
             </ul>
@@ -262,11 +259,11 @@ export function Footer() {
         </div>
 
         {/* Bottom Sub-footer */}
-        <div className="mt-12 pt-8 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-400 gap-4">
+        <div className="mt-12 pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-300 gap-4">
           <div className="flex items-center gap-4">
             <p>© 2026 Innovexa Systems. All Rights Reserved.</p>
             <span className="hidden sm:inline text-slate-600">|</span>
-            <span className="text-slate-500">ISO 9001:2015 Standards Compliant</span>
+            <span className="text-slate-300">ISO 9001:2015 Standards Compliant</span>
           </div>
           <p className="font-semibold text-slate-300">
             A Technology, Talent &amp; Learning Company

@@ -25,7 +25,7 @@ export default function StaffingPage() {
   return (
     <div className="space-y-20 pb-20">
       {/* 1. HERO SECTION */}
-      <HeroReveal className="bg-gradient-to-b from-[#061737] via-[#092252] to-[#04122d] text-white pt-16 pb-20 overflow-hidden">
+      <HeroReveal className="bg-gradient-to-b from-navy-900 via-navy-800 to-navy-900 text-white pt-16 pb-20 overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
           <div className="text-xs font-semibold text-blue-300">
             <Link href="/" className="hover:underline">
@@ -35,12 +35,12 @@ export default function StaffingPage() {
           </div>
 
           <div className="max-w-3xl space-y-4">
-            <span className="text-xs font-bold uppercase tracking-wider text-blue-400">
+            <span className="text-xs font-bold uppercase tracking-wider text-blue-300">
               IT Staffing & Recruitment
             </span>
             <h1 className="text-4xl sm:text-5xl font-black tracking-tight text-white leading-tight">
               Hire the Right Talent.{" "}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-sky-300">
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-300 to-sky-300">
                 Build Stronger Teams.
               </span>
             </h1>
@@ -244,10 +244,10 @@ export default function StaffingPage() {
 
       {/* 6. HIRING REQUIREMENT FORM */}
       <section id="hiring-form" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="rounded-3xl bg-gradient-to-r from-blue-900 via-indigo-950 to-slate-900 text-white p-8 md:p-12 shadow-2xl">
+        <div className="rounded-3xl bg-gradient-to-r from-blue-700 via-blue-800 to-navy-900 text-white p-8 md:p-12 shadow-2xl">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
             <div className="lg:col-span-5 space-y-4">
-              <span className="text-xs font-bold uppercase tracking-wider text-blue-400">
+              <span className="text-xs font-bold uppercase tracking-wider text-blue-200">
                 Staffing Solutions
               </span>
               <h2 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight">

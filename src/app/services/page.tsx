@@ -93,7 +93,7 @@ export default function ServicesPage() {
   return (
     <div className="space-y-20 pb-20">
       {/* 1. HERO SECTION */}
-      <HeroReveal className="bg-gradient-to-b from-[#061737] via-[#092252] to-[#04122d] text-white pt-16 pb-24 md:pt-20 md:pb-28 overflow-hidden">
+      <HeroReveal className="bg-gradient-to-b from-navy-900 via-navy-800 to-navy-900 text-white pt-16 pb-24 md:pt-20 md:pb-28 overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
           <div className="text-xs font-semibold text-blue-300">
             <Link href="/" className="hover:underline">
@@ -270,7 +270,7 @@ export default function ServicesPage() {
                 <a
                   href="#enquiry"
                   aria-label={`Explore Service: ${service.title}`}
-                  className="arrow-nudge mt-auto pt-6 inline-flex items-center gap-2 self-start text-sm font-semibold text-blue-900 hover:text-blue-600 transition-colors"
+                  className="arrow-nudge mt-auto pt-6 inline-flex items-center gap-2 self-start text-sm font-semibold text-blue-700 hover:text-blue-500 transition-colors"
                 >
                   Explore Service
                   <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -448,10 +448,10 @@ export default function ServicesPage() {
 
       {/* 7. CONTACT / ENQUIRY FORM */}
       <section id="enquiry" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="rounded-3xl bg-gradient-to-r from-blue-900 via-indigo-950 to-slate-900 text-white p-8 md:p-12 shadow-2xl">
+        <div className="rounded-3xl bg-gradient-to-r from-blue-700 via-blue-800 to-navy-900 text-white p-8 md:p-12 shadow-2xl">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
             <div className="lg:col-span-5 space-y-4">
-              <span className="text-xs font-bold uppercase tracking-wider text-blue-400">
+              <span className="text-xs font-bold uppercase tracking-wider text-blue-200">
                 Get Started
               </span>
               <h2 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight">

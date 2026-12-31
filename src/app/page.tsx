@@ -37,7 +37,7 @@ export default function HomePage() {
   return (
     <div className="space-y-24 pb-20 overflow-hidden">
       {/* 1. HERO SECTION */}
-      <HeroReveal className="relative overflow-hidden bg-gradient-to-b from-[#061226] via-[#091e42] to-[#040e22] text-white pt-20 pb-24 md:pt-24 md:pb-32">
+      <HeroReveal className="relative overflow-hidden bg-gradient-to-b from-navy-900 via-navy-800 to-navy-900 text-white pt-20 pb-24 md:pt-24 md:pb-32">
         {/* Subtle geometric glowing background grids */}
         <div className="absolute inset-0 opacity-15 bg-[radial-gradient(#3b82f6_1px,transparent_1px)] [background-size:24px_24px] pointer-events-none" />
         <div data-hero-glow="1" className="absolute -top-40 -right-40 w-96 h-96 bg-blue-500/20 rounded-full blur-3xl pointer-events-none" />
@@ -58,7 +58,7 @@ export default function HomePage() {
                 className="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight text-white leading-tight"
               >
                 Technology Solutions for Businesses, Talent and{" "}
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-sky-300 to-indigo-300">
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-300 via-sky-300 to-indigo-300">
                   Future-Ready Skills
                 </span>
               </h1>
@@ -104,7 +104,7 @@ export default function HomePage() {
                   priority
                   className="w-full h-80 sm:h-[420px] object-cover group-hover:scale-105 transition-transform duration-700"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#061226] via-[#061226]/20 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-navy-900 via-navy-900/20 to-transparent" />
 
                 {/* Floating Glassmorphic Badge */}
                 <motion.div
@@ -561,7 +561,7 @@ export default function HomePage() {
       {/* 7. UPCOMING BATCHES STRIP */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <FadeIn>
-          <div className="rounded-2xl bg-gradient-to-r from-blue-900 via-blue-800 to-indigo-900 text-white p-6 shadow-xl">
+          <div className="rounded-2xl bg-gradient-to-r from-blue-800 via-blue-700 to-indigo-800 text-white p-6 shadow-xl">
             <div className="flex flex-col lg:flex-row items-center justify-between gap-6">
               <div className="flex items-center gap-3">
                 <div className="p-3 rounded-xl bg-white/10 backdrop-blur-xs text-white">
@@ -663,7 +663,7 @@ export default function HomePage() {
       {/* 9. BOTTOM BANNER (WITH TEAM PHOTO) */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <ScrollScale>
-          <div className="rounded-3xl overflow-hidden bg-gradient-to-r from-blue-900 via-indigo-950 to-slate-900 text-white shadow-2xl grid grid-cols-1 lg:grid-cols-12 items-center">
+          <div className="rounded-3xl overflow-hidden bg-gradient-to-r from-blue-700 via-blue-800 to-navy-900 text-white shadow-2xl grid grid-cols-1 lg:grid-cols-12 items-center">
             {/* Left: Collaboration Photo */}
             <div className="lg:col-span-5 h-64 sm:h-80 lg:h-full relative overflow-hidden group">
               <Parallax reveal={false} strength={9} className="h-full">
@@ -675,7 +675,7 @@ export default function HomePage() {
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]"
                 />
               </Parallax>
-              <div className="absolute inset-0 bg-gradient-to-r from-transparent via-transparent to-blue-950/90 hidden lg:block" />
+              <div className="absolute inset-0 bg-gradient-to-r from-transparent via-transparent to-blue-800/90 hidden lg:block" />
             </div>
 
             {/* Right: Content & CTAs */}
