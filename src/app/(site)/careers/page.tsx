@@ -21,6 +21,7 @@ import {
 } from "lucide-react";
 import { SITE_DATA, JobOpening } from "@/data/site-data";
 import { HeroReveal } from "@/components/motion/HeroReveal";
+import { FormStatus, useSubmission } from "@/components/forms/useSubmission";
 
 export default function CareersPage() {
   const [searchTerm, setSearchTerm] = useState("");
@@ -31,6 +32,7 @@ export default function CareersPage() {
   const [activeApplyJob, setActiveApplyJob] = useState<JobOpening | null>(null);
   const [resumeModalOpen, setResumeModalOpen] = useState(false);
   const [applicationSubmitted, setApplicationSubmitted] = useState(false);
+  const { submit, pending, error } = useSubmission("careers");
 
   // Filter jobs dynamically
   const filteredJobs = useMemo(() => {
@@ -441,9 +443,11 @@ export default function CareersPage() {
               </div>
             ) : (
               <form
-                onSubmit={(e) => {
+                onSubmit={async (e) => {
                   e.preventDefault();
-                  setApplicationSubmitted(true);
+                  if (await submit(e.currentTarget, {
+                      job: activeApplyJob?.title ?? "General profile",
+                    })) setApplicationSubmitted(true);
                 }}
                 className="space-y-4"
               >
@@ -462,6 +466,7 @@ export default function CareersPage() {
                       Full Name *
                     </label>
                     <input
+                      name="name"
                       type="text"
                       required
                       placeholder="Your full name"
@@ -473,6 +478,7 @@ export default function CareersPage() {
                       Email Address *
                     </label>
                     <input
+                      name="email"
                       type="email"
                       required
                       placeholder="name@email.com"
@@ -487,6 +493,7 @@ export default function CareersPage() {
                       Phone Number *
                     </label>
                     <input
+                      name="phone"
                       type="tel"
                       required
                       placeholder="+91 00000 00000"
@@ -498,6 +505,7 @@ export default function CareersPage() {
                       Total Experience *
                     </label>
                     <input
+                      name="experience"
                       type="text"
                       required
                       placeholder="e.g. 3.5 Years"
@@ -511,6 +519,7 @@ export default function CareersPage() {
                     LinkedIn / Portfolio URL
                   </label>
                   <input
+                    name="link"
                     type="url"
                     placeholder="https://linkedin.com/in/username"
                     className="w-full px-3 py-2 rounded-lg border border-slate-200 text-xs focus:ring-2 focus:ring-blue-600 outline-none"
@@ -522,6 +531,7 @@ export default function CareersPage() {
                     Upload Resume (PDF, DOCX) *
                   </label>
                   <input
+                    name="resume"
                     type="file"
                     required
                     accept=".pdf,.doc,.docx"
@@ -529,12 +539,14 @@ export default function CareersPage() {
                   />
                 </div>
 
+                <FormStatus error={error} />
                 <button
                   type="submit"
-                  className="w-full py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs shadow-md transition-all flex items-center justify-center gap-2"
+                  disabled={pending}
+                  className="w-full py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs shadow-md transition-all disabled:opacity-60 flex items-center justify-center gap-2"
                 >
                   <Send className="w-3.5 h-3.5" />
-                  Submit Application
+                  {pending ? "Sending…" : "Submit Application"}
                 </button>
               </form>
             )}

@@ -24,10 +24,12 @@ import {
   Award,
 } from "lucide-react";
 import { HeroReveal } from "@/components/motion/HeroReveal";
+import { FormStatus, useSubmission } from "@/components/forms/useSubmission";
 
 export default function ConsultingPage() {
   const [activeTab, setActiveTab] = useState(0);
   const [submitted, setSubmitted] = useState(false);
+  const { submit, pending, error } = useSubmission("consulting");
 
   const tabs = [
     {
@@ -419,9 +421,9 @@ export default function ConsultingPage() {
                 </div>
               ) : (
                 <form
-                  onSubmit={(e) => {
+                  onSubmit={async (e) => {
                     e.preventDefault();
-                    setSubmitted(true);
+                    if (await submit(e.currentTarget)) setSubmitted(true);
                   }}
                   className="space-y-4"
                 >
@@ -431,6 +433,7 @@ export default function ConsultingPage() {
                         Full Name *
                       </label>
                       <input
+                        name="name"
                         type="text"
                         required
                         placeholder="Enter your full name"
@@ -442,6 +445,7 @@ export default function ConsultingPage() {
                         Business Email *
                       </label>
                       <input
+                        name="email"
                         type="email"
                         required
                         placeholder="Enter your business email"
@@ -456,6 +460,7 @@ export default function ConsultingPage() {
                         Phone Number *
                       </label>
                       <input
+                        name="phone"
                         type="tel"
                         required
                         placeholder="Enter your phone number"
@@ -467,6 +472,7 @@ export default function ConsultingPage() {
                         Company Name *
                       </label>
                       <input
+                        name="company"
                         type="text"
                         required
                         placeholder="Enter your company name"
@@ -481,6 +487,7 @@ export default function ConsultingPage() {
                         Consulting Service Required *
                       </label>
                       <select
+                        name="service"
                         required
                         defaultValue=""
                         className="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 text-xs focus:ring-2 focus:ring-blue-600 outline-none bg-white"
@@ -499,6 +506,7 @@ export default function ConsultingPage() {
                         Expected Timeline *
                       </label>
                       <select
+                        name="timeline"
                         required
                         defaultValue=""
                         className="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 text-xs focus:ring-2 focus:ring-blue-600 outline-none bg-white"
@@ -517,6 +525,7 @@ export default function ConsultingPage() {
                       Current Business or Technology Challenge *
                     </label>
                     <textarea
+                      name="message"
                       rows={3}
                       required
                       placeholder="Briefly describe your current challenge or need..."
@@ -524,12 +533,14 @@ export default function ConsultingPage() {
                     />
                   </div>
 
+                  <FormStatus error={error} />
                   <button
                     type="submit"
-                    className="w-full py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs shadow-md transition-all flex items-center justify-center gap-2"
+                    disabled={pending}
+                    className="w-full py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs shadow-md transition-all disabled:opacity-60 flex items-center justify-center gap-2"
                   >
                     <Send className="w-3.5 h-3.5" />
-                    Submit Consulting Enquiry
+                    {pending ? "Sending…" : "Submit Consulting Enquiry"}
                   </button>
                 </form>
               )}

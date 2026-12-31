@@ -26,10 +26,12 @@ import {
 } from "lucide-react";
 import { SITE_DATA } from "@/data/site-data";
 import { HeroReveal } from "@/components/motion/HeroReveal";
+import { FormStatus, useSubmission } from "@/components/forms/useSubmission";
 
 export default function EdutechPage() {
   const [enrollModalCourse, setEnrollModalCourse] = useState<string | null>(null);
   const [submitted, setSubmitted] = useState(false);
+  const { submit, pending, error } = useSubmission("edutech");
 
   return (
     <div className="space-y-20 pb-20">
@@ -363,9 +365,9 @@ export default function EdutechPage() {
               </div>
             ) : (
               <form
-                onSubmit={(e) => {
+                onSubmit={async (e) => {
                   e.preventDefault();
-                  setSubmitted(true);
+                  if (await submit(e.currentTarget, { course: enrollModalCourse })) setSubmitted(true);
                 }}
                 className="space-y-4"
               >
@@ -383,6 +385,7 @@ export default function EdutechPage() {
                     Your Name *
                   </label>
                   <input
+                    name="name"
                     type="text"
                     required
                     placeholder="Enter your name"
@@ -395,6 +398,7 @@ export default function EdutechPage() {
                     Email Address *
                   </label>
                   <input
+                    name="email"
                     type="email"
                     required
                     placeholder="Enter your email"
@@ -407,6 +411,7 @@ export default function EdutechPage() {
                     Phone / WhatsApp Number *
                   </label>
                   <input
+                    name="phone"
                     type="tel"
                     required
                     placeholder="Enter your phone number"
@@ -414,12 +419,14 @@ export default function EdutechPage() {
                   />
                 </div>
 
+                <FormStatus error={error} />
                 <button
                   type="submit"
-                  className="w-full py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs shadow-md transition-all flex items-center justify-center gap-2"
+                  disabled={pending}
+                  className="w-full py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs shadow-md transition-all disabled:opacity-60 flex items-center justify-center gap-2"
                 >
                   <Send className="w-3.5 h-3.5" />
-                  Submit Course Enquiry
+                  {pending ? "Sending…" : "Submit Course Enquiry"}
                 </button>
               </form>
             )}

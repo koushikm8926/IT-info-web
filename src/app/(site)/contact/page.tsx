@@ -18,10 +18,12 @@ import {
 } from "lucide-react";
 import { SITE_DATA } from "@/data/site-data";
 import { HeroReveal } from "@/components/motion/HeroReveal";
+import { FormStatus, useSubmission } from "@/components/forms/useSubmission";
 
 export default function ContactPage() {
   const [division, setDivision] = useState("IT Services");
   const [submitted, setSubmitted] = useState(false);
+  const { submit, pending, error } = useSubmission("contact");
   const [agreed, setAgreed] = useState(false);
 
   return (
@@ -85,13 +87,13 @@ export default function ContactPage() {
               </div>
             ) : (
               <form
-                onSubmit={(e) => {
+                onSubmit={async (e) => {
                   e.preventDefault();
                   if (!agreed) {
                     alert("Please agree to the Privacy Policy and Terms.");
                     return;
                   }
-                  setSubmitted(true);
+                  if (await submit(e.currentTarget)) setSubmitted(true);
                 }}
                 className="space-y-4"
               >
@@ -101,6 +103,7 @@ export default function ContactPage() {
                       Full Name *
                     </label>
                     <input
+                      name="name"
                       type="text"
                       required
                       placeholder="Enter your name"
@@ -112,6 +115,7 @@ export default function ContactPage() {
                       Email Address *
                     </label>
                     <input
+                      name="email"
                       type="email"
                       required
                       placeholder="Enter your email"
@@ -126,6 +130,7 @@ export default function ContactPage() {
                       Phone Number *
                     </label>
                     <input
+                      name="phone"
                       type="tel"
                       required
                       placeholder="Enter your mobile number"
@@ -137,6 +142,7 @@ export default function ContactPage() {
                       Enquiry For *
                     </label>
                     <select
+                      name="division"
                       value={division}
                       onChange={(e) => setDivision(e.target.value)}
                       className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs focus:ring-2 focus:ring-blue-600 outline-none bg-white"
@@ -156,6 +162,7 @@ export default function ContactPage() {
                     Subject *
                   </label>
                   <input
+                    name="subject"
                     type="text"
                     required
                     placeholder="Enter subject"
@@ -168,6 +175,7 @@ export default function ContactPage() {
                     Message *
                   </label>
                   <textarea
+                    name="message"
                     rows={4}
                     required
                     placeholder="Share your requirements, queries or more details..."
@@ -196,12 +204,14 @@ export default function ContactPage() {
                   </label>
                 </div>
 
+                <FormStatus error={error} />
                 <button
                   type="submit"
-                  className="w-full py-3.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs shadow-md transition-all flex items-center justify-center gap-2"
+                  disabled={pending}
+                  className="w-full py-3.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs shadow-md transition-all disabled:opacity-60 flex items-center justify-center gap-2"
                 >
                   <Send className="w-3.5 h-3.5" />
-                  Submit Enquiry
+                  {pending ? "Sending…" : "Submit Enquiry"}
                 </button>
               </form>
             )}

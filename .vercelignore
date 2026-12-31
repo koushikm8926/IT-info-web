@@ -2,3 +2,6 @@ designs
 .next
 node_modules
 .git
+
+.data
+.env*

@@ -18,9 +18,11 @@ import {
 } from "lucide-react";
 import { SITE_DATA } from "@/data/site-data";
 import { HeroReveal } from "@/components/motion/HeroReveal";
+import { FormStatus, useSubmission } from "@/components/forms/useSubmission";
 
 export default function StaffingPage() {
   const [hiringSubmitted, setHiringSubmitted] = useState(false);
+  const { submit, pending, error } = useSubmission("staffing");
 
   return (
     <div className="space-y-20 pb-20">
@@ -274,9 +276,9 @@ export default function StaffingPage() {
                 </div>
               ) : (
                 <form
-                  onSubmit={(e) => {
+                  onSubmit={async (e) => {
                     e.preventDefault();
-                    setHiringSubmitted(true);
+                    if (await submit(e.currentTarget)) setHiringSubmitted(true);
                   }}
                   className="space-y-4"
                 >
@@ -286,6 +288,7 @@ export default function StaffingPage() {
                         Hiring Manager / Name *
                       </label>
                       <input
+                        name="name"
                         type="text"
                         required
                         placeholder="Your full name"
@@ -297,6 +300,7 @@ export default function StaffingPage() {
                         Work Email *
                       </label>
                       <input
+                        name="email"
                         type="email"
                         required
                         placeholder="name@company.com"
@@ -311,6 +315,7 @@ export default function StaffingPage() {
                         Company Name *
                       </label>
                       <input
+                        name="company"
                         type="text"
                         required
                         placeholder="Enter company name"
@@ -322,6 +327,7 @@ export default function StaffingPage() {
                         Staffing Model *
                       </label>
                       <select
+                        name="model"
                         required
                         defaultValue=""
                         className="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 text-xs focus:ring-2 focus:ring-blue-600 outline-none bg-white"
@@ -340,6 +346,7 @@ export default function StaffingPage() {
                       Role & Skill Requirements *
                     </label>
                     <textarea
+                      name="message"
                       rows={3}
                       required
                       placeholder="e.g. 2x Java Spring Boot developers (3+ yrs), 1x DevOps Engineer..."
@@ -347,12 +354,14 @@ export default function StaffingPage() {
                     />
                   </div>
 
+                  <FormStatus error={error} />
                   <button
                     type="submit"
-                    className="w-full py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs shadow-md transition-all flex items-center justify-center gap-2"
+                    disabled={pending}
+                    className="w-full py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs shadow-md transition-all disabled:opacity-60 flex items-center justify-center gap-2"
                   >
                     <Send className="w-3.5 h-3.5" />
-                    Submit Hiring Requirement
+                    {pending ? "Sending…" : "Submit Hiring Requirement"}
                   </button>
                 </form>
               )}

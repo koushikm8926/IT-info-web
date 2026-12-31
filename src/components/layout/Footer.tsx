@@ -16,10 +16,12 @@ import {
   Clock,
 } from "lucide-react";
 import { SITE_DATA } from "@/data/site-data";
+import { FormStatus, useSubmission } from "@/components/forms/useSubmission";
 
 export function Footer() {
   const [emailSub, setEmailSub] = useState("");
   const [subDone, setSubDone] = useState(false);
+  const { submit, pending, error } = useSubmission("newsletter");
 
   return (
     <footer className="bg-navy-900 text-white border-t border-white/10">
@@ -47,13 +49,14 @@ export function Footer() {
                 </div>
               ) : (
                 <form
-                  onSubmit={(e) => {
+                  onSubmit={async (e) => {
                     e.preventDefault();
-                    setSubDone(true);
+                    if (await submit(e.currentTarget)) setSubDone(true);
                   }}
-                  className="flex flex-col sm:flex-row gap-2.5 max-w-lg lg:ml-auto"
+                  className="flex flex-col sm:flex-row sm:flex-wrap gap-2.5 max-w-lg lg:ml-auto"
                 >
                   <input
+                    name="email"
                     type="email"
                     required
                     value={emailSub}
@@ -63,11 +66,13 @@ export function Footer() {
                   />
                   <button
                     type="submit"
-                    className="px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-500 font-bold text-xs text-white shadow-md transition-all shrink-0 flex items-center justify-center gap-1.5"
+                    disabled={pending}
+                    className="px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-500 font-bold text-xs text-white shadow-md transition-all disabled:opacity-60 shrink-0 flex items-center justify-center gap-1.5"
                   >
                     <span>Subscribe</span>
                     <ArrowRight className="w-3.5 h-3.5" />
                   </button>
+                  <FormStatus error={error} dark />
                 </form>
               )}
             </div>
