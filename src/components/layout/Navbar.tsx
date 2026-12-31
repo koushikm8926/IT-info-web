@@ -30,6 +30,7 @@ import {
   ExternalLink,
 } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
+import { COURSE_CATALOG, courseHref } from "@/data/courses";
 import { SITE_DATA } from "@/data/site-data";
 
 export function Navbar() {
@@ -141,37 +142,6 @@ export function Navbar() {
       desc: "Seamlessly plug senior engineers into your sprints",
       href: "/staffing#augmentation",
       icon: Zap,
-    },
-  ];
-
-  const edutechMenu = [
-    {
-      title: "Full Stack Java Development",
-      desc: "Spring Boot, Microservices, React & Cloud",
-      href: "/edutech#dev",
-      icon: Code2,
-      badge: "Popular",
-    },
-    {
-      title: "Python Full Stack & AI",
-      desc: "Django, FastAPI, REST APIs & Machine Learning",
-      href: "/edutech#ai",
-      icon: Cpu,
-      badge: "Trending",
-    },
-    {
-      title: "Cloud & DevOps Masterclass",
-      desc: "AWS, Docker, Kubernetes, Terraform & CI/CD",
-      href: "/edutech#cloud",
-      icon: Cloud,
-      badge: "New Cohort",
-    },
-    {
-      title: "Manual & Automated QA Testing",
-      desc: "Selenium, Playwright, API & Load testing",
-      href: "/edutech#qa",
-      icon: ShieldCheck,
-      badge: "Placement",
     },
   ];
 
@@ -417,7 +387,7 @@ export function Navbar() {
                 onMouseLeave={() => setActiveDropdown(null)}
               >
                 <Link
-                  href="/edutech"
+                  href="/edutech#courses"
                   className={`px-3 py-2 text-xs font-bold rounded-lg transition-all inline-flex items-center gap-1 ${
                     isActive("/edutech")
                       ? "text-blue-700 bg-blue-100"
@@ -434,30 +404,24 @@ export function Navbar() {
                       <span>Live Project-Based Programs</span>
                       <span className="text-[10px] text-slate-400 lowercase">with placement support</span>
                     </div>
-                    {edutechMenu.map((item) => (
-                      <Link
-                        key={item.title}
-                        href={item.href}
-                        className="p-3 rounded-xl hover:bg-blue-50/60 transition-all flex items-start justify-between gap-3 group/item border border-transparent hover:border-blue-100"
-                      >
-                        <div className="flex items-start gap-3">
-                          <div className="w-8 h-8 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center shrink-0 group-hover/item:bg-blue-600 group-hover/item:text-white transition-colors">
-                            <item.icon className="w-4 h-4" />
-                          </div>
-                          <div>
-                            <div className="text-xs font-bold text-slate-900 group-hover/item:text-blue-600 transition-colors">
-                              {item.title}
-                            </div>
-                            <div className="text-[11px] text-slate-500 leading-tight mt-0.5">
-                              {item.desc}
-                            </div>
-                          </div>
-                        </div>
-                        <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-blue-100 text-blue-700">
-                          {item.badge}
-                        </span>
-                      </Link>
-                    ))}
+                    <div className="grid grid-cols-2 gap-1">
+                      {COURSE_CATALOG.map((course) => (
+                        <Link
+                          key={course.id}
+                          href={courseHref(course.id)}
+                          className="px-3 py-2.5 rounded-xl hover:bg-blue-50 transition-all group/item border border-transparent hover:border-blue-100"
+                        >
+                          <span className="block text-xs font-bold text-slate-900 group-hover/item:text-blue-600 transition-colors">
+                            {course.title}
+                          </span>
+                          {course.duration && (
+                            <span className="block text-[11px] text-slate-500 mt-0.5">
+                              {course.duration}
+                            </span>
+                          )}
+                        </Link>
+                      ))}
+                    </div>
                   </div>
                 </div>
               </div>
@@ -532,7 +496,7 @@ export function Navbar() {
               className="border-b border-slate-100 pb-2"
             >
               <Link
-                href={item.href}
+                href={item.href === "/edutech" ? "/edutech#courses" : item.href}
                 onClick={() => setMobileMenuOpen(false)}
                 className={`block px-3 py-2 text-sm font-bold rounded-lg ${
                   isActive(item.href)

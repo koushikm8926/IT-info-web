@@ -516,7 +516,7 @@ export default function HomePage() {
                   </h3>
                 </div>
                 <Link
-                  href="/edutech"
+                  href="/edutech#courses"
                   className="text-xs font-bold text-blue-600 hover:text-blue-700 flex items-center gap-1"
                 >
                   View All Courses
@@ -546,7 +546,7 @@ export default function HomePage() {
                         Live Projects Included
                       </span>
                       <Link
-                        href="/edutech"
+                        href="/edutech#courses"
                         className="text-xs font-bold text-blue-600 flex items-center gap-1 group-hover:translate-x-1 transition-transform"
                       >
                         Enroll →
@@ -559,7 +559,7 @@ export default function HomePage() {
 
             <div className="pt-4 mt-4 border-t border-slate-100 text-xs text-slate-500 flex items-center justify-between">
               <span>Project-based training with placement assistance</span>
-              <Link href="/edutech" className="font-semibold text-blue-600">
+              <Link href="/edutech#courses" className="font-semibold text-blue-600">
                 Course Catalog →
               </Link>
             </div>

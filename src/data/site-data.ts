@@ -1,3 +1,5 @@
+import { COURSE_CATALOG, courseHref } from "./courses";
+
 export interface JobOpening {
   id: string;
   title: string;
@@ -75,12 +77,10 @@ export const SITE_DATA = {
     {
       label: "Innovexa Edutech",
       href: "/edutech",
-      submenu: [
-        { label: "Software Development", href: "/edutech#dev" },
-        { label: "Cloud & DevOps", href: "/edutech#cloud" },
-        { label: "Data & AI", href: "/edutech#ai" },
-        { label: "Testing & QA", href: "/edutech#qa" },
-      ],
+      submenu: COURSE_CATALOG.map((course) => ({
+        label: course.title,
+        href: courseHref(course.id),
+      })),
     },
     { label: "Careers", href: "/careers" },
   ],

@@ -13,6 +13,9 @@ export interface CatalogCourse extends CoursePrice {
   sessions?: string;
 }
 
+/** Link that opens the Edutech page at this course's card. */
+export const courseHref = (id: string) => `/edutech#course-${id}`;
+
 /**
  * The course list. Prices here are only starting values: once a price is saved
  * in the admin portal (/admin/courses), the saved one is used instead.

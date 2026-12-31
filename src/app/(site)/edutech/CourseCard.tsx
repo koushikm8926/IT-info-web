@@ -44,7 +44,10 @@ export function CourseCard({
   ].filter((chip) => chip.text);
 
   return (
-    <article className="flex flex-col rounded-3xl border border-slate-200 bg-white p-4 shadow-xs hover:shadow-xl hover:-translate-y-1 transition-[translate,box-shadow] duration-300">
+    <article
+      id={`course-${course.id}`}
+      className="flex flex-col rounded-3xl border border-slate-200 bg-white p-4 shadow-xs hover:shadow-xl hover:-translate-y-1 transition-[translate,box-shadow] duration-300"
+    >
       <div
         className={`relative h-44 rounded-2xl bg-gradient-to-br ${gradient} flex items-center justify-center overflow-hidden`}
       >
