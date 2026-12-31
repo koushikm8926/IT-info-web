@@ -31,7 +31,8 @@ export const SITE_DATA = {
   company: {
     name: "INNOVEXA SYSTEMS",
     tagline: "Your Requirements. Our Solutions.",
-    phone: "+91 00000 00000",
+    phone: "+91 63097 69750",
+    phoneHref: "tel:+916309769750",
     email: "info@innovexasystems.in",
     location: "Bengaluru, Karnataka, India",
     hours: "Mon – Fri, 9:00 AM – 6:00 PM (IST)",

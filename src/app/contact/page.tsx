@@ -230,7 +230,7 @@ export default function ContactPage() {
                   </div>
                   <div>
                     <div className="font-semibold text-slate-900">Phone</div>
-                    <a href={`tel:${SITE_DATA.company.phone}`} className="text-slate-600 hover:text-blue-600">
+                    <a href={SITE_DATA.company.phoneHref} className="text-slate-600 hover:text-blue-600">
                       {SITE_DATA.company.phone}
                     </a>
                   </div>
@@ -320,7 +320,7 @@ export default function ContactPage() {
             </div>
           </div>
           <a
-            href={`tel:${SITE_DATA.company.phone}`}
+            href={SITE_DATA.company.phoneHref}
             className="px-6 py-3 rounded-xl bg-white text-blue-900 font-bold text-xs hover:bg-blue-50 transition-colors shadow-md shrink-0 flex items-center gap-2"
           >
             <Phone className="w-4 h-4" />

@@ -244,7 +244,7 @@ export function Footer() {
               <li className="flex items-center gap-2.5">
                 <Phone className="w-4 h-4 text-blue-300 shrink-0" />
                 <a
-                  href={`tel:${SITE_DATA.company.phone}`}
+                  href={SITE_DATA.company.phoneHref}
                   className="hover:text-blue-300 transition-colors"
                 >
                   {SITE_DATA.company.phone}

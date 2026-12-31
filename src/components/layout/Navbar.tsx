@@ -197,7 +197,7 @@ export function Navbar() {
             <span className="flex items-center gap-1.5">
               <Phone className="w-3.5 h-3.5 text-blue-300" />
               <a
-                href={`tel:${SITE_DATA.company.phone}`}
+                href={SITE_DATA.company.phoneHref}
                 className="hover:text-white transition-colors"
               >
                 {SITE_DATA.company.phone}
