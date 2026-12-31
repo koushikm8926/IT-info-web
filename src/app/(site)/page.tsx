@@ -33,6 +33,7 @@ import { Parallax } from "@/components/motion/Parallax";
 import { RevealText } from "@/components/motion/RevealText";
 import { ScrollScale } from "@/components/motion/ScrollScale";
 import { SpotlightCard } from "@/components/motion/SpotlightCard";
+import { HeroVideo } from "@/components/ui/HeroVideo";
 
 export default function HomePage() {
   return (
@@ -89,18 +90,19 @@ export default function HomePage() {
               </div>
             </div>
 
-            {/* Right Hero Image Card (Building & Glass Overlay) */}
+            {/* Right Hero Video Card (Glass Overlay) */}
             <div className="lg:col-span-5 relative">
               <div className="relative rounded-3xl overflow-hidden border border-white shadow-xl shadow-blue-900/15 group">
                 <Image
-                  src="/images/hero-building.jpg"
-                  alt="Innovexa Systems Modern Headquarters Building"
-                  width={800}
-                  height={600}
+                  src="/images/hero-team-poster.jpg"
+                  alt="Two software engineers reviewing code together on a large monitor"
+                  width={1280}
+                  height={720}
                   priority
-                  className="w-full h-80 sm:h-[420px] object-cover group-hover:scale-105 transition-transform duration-700"
+                  className="w-full h-80 sm:h-[420px] object-cover"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-navy-900 via-navy-900/20 to-transparent" />
+                <HeroVideo src="/videos/hero-team.mp4" />
+                <div className="absolute inset-0 bg-gradient-to-t from-navy-900/60 via-transparent to-transparent pointer-events-none" />
 
                 {/* Floating Glassmorphic Badge */}
                 <motion.div
@@ -125,7 +127,7 @@ export default function HomePage() {
                   className="absolute bottom-4 left-4 right-4 bg-slate-900/85 backdrop-blur-md border border-white/15 rounded-xl p-3.5 flex items-center justify-between text-xs">
                   <div>
                     <div className="font-bold text-white text-sm">Enterprise Tech Hub</div>
-                    <div className="text-[11px] text-slate-600">Consulting • Staffing • Edutech</div>
+                    <div className="text-[11px] text-slate-300">Consulting • Staffing • Edutech</div>
                   </div>
                   <span className="px-2.5 py-1 rounded-full bg-blue-600 text-white font-bold text-[10px] uppercase tracking-wider">
                     Verified
