@@ -16,6 +16,7 @@ import {
   PutObjectCommand,
   S3Client,
 } from "@aws-sdk/client-s3";
+import type { CoursePrice } from "@/data/courses";
 import type { Status, Submission } from "@/lib/submissions";
 
 export interface Store {
@@ -28,6 +29,9 @@ export interface Store {
   putFile(key: string, body: Uint8Array): Promise<void>;
   getFile(key: string): Promise<Uint8Array>;
   removeFile(key: string): Promise<void>;
+  /** Saved course prices, by course id. */
+  getPrices(): Promise<Record<string, CoursePrice>>;
+  setPrice(courseId: string, price: CoursePrice): Promise<void>;
   /** Counts a hit in the current time window and returns the running total. */
   hit(key: string, windowSeconds: number): Promise<number>;
 }
@@ -97,6 +101,29 @@ function awsStore(table: string, bucket: string): Store {
     async removeFile(fileKey) {
       await s3.send(new DeleteObjectCommand({ Bucket: bucket, Key: fileKey }));
     },
+    async getPrices() {
+      const res = await db.send(
+        new QueryCommand({
+          TableName: table,
+          KeyConditionExpression: "pk = :pk",
+          ExpressionAttributeValues: { ":pk": "COURSE_PRICE" },
+        })
+      );
+      return Object.fromEntries(
+        (res.Items ?? []).map((i) => [
+          i.sk,
+          { price: i.price ?? null, originalPrice: i.originalPrice ?? null },
+        ])
+      );
+    },
+    async setPrice(courseId, price) {
+      await db.send(
+        new PutCommand({
+          TableName: table,
+          Item: { pk: "COURSE_PRICE", sk: courseId, ...price },
+        })
+      );
+    },
     async hit(name, seconds) {
       const w = windowId(seconds);
       const res = await db.send(
@@ -118,29 +145,33 @@ function awsStore(table: string, bucket: string): Store {
 function localStore(): Store {
   const dir = path.join(process.cwd(), ".data");
   const db = path.join(dir, "submissions.json");
+  const pricesDb = path.join(dir, "prices.json");
   const file = (key: string) => path.join(dir, path.basename(key));
   const hits = new Map<string, number>();
   let queue: Promise<unknown> = Promise.resolve();
 
-  const read = async (): Promise<Submission[]> => {
+  const readJson = async <T,>(from: string, empty: T): Promise<T> => {
     try {
-      return JSON.parse(await readFile(db, "utf8"));
+      return JSON.parse(await readFile(from, "utf8"));
     } catch (error) {
-      if ((error as NodeJS.ErrnoException).code === "ENOENT") return [];
+      if ((error as NodeJS.ErrnoException).code === "ENOENT") return empty;
       throw error;
     }
   };
-  // One write at a time, so simultaneous submissions can't overwrite each other.
-  const change = (fn: (items: Submission[]) => Submission[]) => {
+  // One write at a time, so simultaneous changes can't overwrite each other.
+  const update = <T,>(target: string, empty: T, fn: (value: T) => T) => {
     const run = queue.then(async () => {
-      const next = fn(await read());
+      const next = fn(await readJson(target, empty));
       await mkdir(dir, { recursive: true });
-      await writeFile(`${db}.tmp`, JSON.stringify(next, null, 2));
-      await rename(`${db}.tmp`, db);
+      await writeFile(`${target}.tmp`, JSON.stringify(next, null, 2));
+      await rename(`${target}.tmp`, target);
     });
     queue = run.catch(() => {});
     return run;
   };
+  const read = () => readJson<Submission[]>(db, []);
+  const change = (fn: (items: Submission[]) => Submission[]) =>
+    update<Submission[]>(db, [], fn);
 
   return {
     add: (item) => change((items) => [...items, item]),
@@ -156,6 +187,12 @@ function localStore(): Store {
     },
     getFile: (key) => readFile(file(key)),
     removeFile: (key) => unlink(file(key)),
+    getPrices: () => readJson<Record<string, CoursePrice>>(pricesDb, {}),
+    setPrice: (courseId, price) =>
+      update<Record<string, CoursePrice>>(pricesDb, {}, (all) => ({
+        ...all,
+        [courseId]: price,
+      })),
     async hit(name, seconds) {
       const k = `${name}:${windowId(seconds)}`;
       const n = (hits.get(k) ?? 0) + 1;
@@ -166,6 +203,10 @@ function localStore(): Store {
 }
 
 let store: Store | undefined;
+
+export const isStoreConfigured = () =>
+  process.env.NODE_ENV !== "production" ||
+  Boolean(process.env.SUBMISSIONS_TABLE && process.env.RESUMES_BUCKET);
 
 /** AWS when configured; local files in development; otherwise a loud error. */
 export function getStore(): Store {

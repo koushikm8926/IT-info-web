@@ -70,7 +70,13 @@ export const FORMS = {
   },
   edutech: {
     label: "Course enquiry",
-    fields: [name, email, phone, { name: "course", label: "Course", max: 200 }],
+    fields: [
+      name,
+      email,
+      phone,
+      { name: "course", label: "Course", max: 200 },
+      { name: "message", label: "Question", max: 2000, optional: true },
+    ],
   },
   newsletter: { label: "Newsletter", fields: [email] },
 } satisfies Record<string, { label: string; fields: FieldDef[] }>;

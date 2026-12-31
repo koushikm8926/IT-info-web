@@ -43,7 +43,7 @@ export async function startSession() {
   (await cookies()).set(COOKIE, `${expires}.${sign(expires, c).toString("hex")}`, {
     httpOnly: true,
     secure: process.env.NODE_ENV === "production",
-    sameSite: "strict",
+    sameSite: "lax",
     path: "/admin",
     maxAge: MAX_AGE,
   });

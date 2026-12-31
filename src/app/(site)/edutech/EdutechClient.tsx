@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import {
@@ -25,13 +25,32 @@ import {
   Send,
 } from "lucide-react";
 import { SITE_DATA } from "@/data/site-data";
+import type { CatalogCourse } from "@/data/courses";
 import { HeroReveal } from "@/components/motion/HeroReveal";
+import { CourseCard } from "./CourseCard";
 import { FormStatus, useSubmission } from "@/components/forms/useSubmission";
 
-export default function EdutechPage() {
+export function EdutechClient({ courses }: { courses: CatalogCourse[] }) {
   const [enrollModalCourse, setEnrollModalCourse] = useState<string | null>(null);
   const [submitted, setSubmitted] = useState(false);
   const { submit, pending, error } = useSubmission("edutech");
+
+  const closeModal = () => {
+    setEnrollModalCourse(null);
+    setSubmitted(false);
+  };
+
+  useEffect(() => {
+    if (!enrollModalCourse) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setEnrollModalCourse(null);
+        setSubmitted(false);
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [enrollModalCourse]);
 
   return (
     <div className="space-y-20 pb-20">
@@ -121,8 +140,29 @@ export default function EdutechPage() {
         </div>
       </section>
 
-      {/* 3. OUR TRAINING PROGRAMS (8 CARDS) */}
+      {/* 3. COURSES WITH FEES (prices are edited in /admin/courses) */}
       <section id="courses" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="text-center space-y-3 mb-12">
+          <h2 className="text-3xl font-black text-slate-900 tracking-tight">
+            Our Live Courses
+          </h2>
+          <p className="text-sm text-slate-500 max-w-xl mx-auto">
+            Pick a course and send us an enquiry. Our team will share the syllabus and batch details.
+          </p>
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {courses.map((course) => (
+            <CourseCard
+              key={course.id}
+              course={course}
+              onEnquire={() => setEnrollModalCourse(course.title)}
+            />
+          ))}
+        </div>
+      </section>
+
+      {/* 3b. OUR TRAINING PROGRAMS (8 CARDS) */}
+      <section id="programs" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center space-y-3 mb-12">
           <h2 className="text-3xl font-black text-slate-900 tracking-tight">
             Our Training Programs
@@ -205,7 +245,7 @@ export default function EdutechPage() {
                   onClick={() => setEnrollModalCourse(prog.title)}
                   className="inline-flex items-center gap-1.5 text-xs font-bold text-blue-600 hover:text-blue-700"
                 >
-                  Inquire Now
+                  Enquire Now
                   <ArrowRight className="w-3.5 h-3.5" />
                 </button>
               </div>
@@ -332,12 +372,16 @@ export default function EdutechPage() {
       {/* 7. ENROLL MODAL */}
       {enrollModalCourse && (
         <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl relative">
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label={`Enquire about ${enrollModalCourse}`}
+            data-lenis-prevent
+            className="bg-white rounded-3xl max-w-md w-full max-h-full overflow-y-auto p-6 sm:p-8 shadow-2xl relative"
+          >
             <button
-              onClick={() => {
-                setEnrollModalCourse(null);
-                setSubmitted(false);
-              }}
+              onClick={closeModal}
+              aria-label="Close"
               className="absolute top-4 right-4 text-slate-400 hover:text-slate-600 text-lg font-bold"
             >
               ✕
@@ -347,17 +391,14 @@ export default function EdutechPage() {
               <div className="text-center py-6 space-y-3">
                 <CheckCircle2 className="w-12 h-12 text-emerald-500 mx-auto" />
                 <h3 className="text-lg font-bold text-slate-900">
-                  Inquiry Received!
+                  Enquiry Received!
                 </h3>
                 <p className="text-xs text-slate-500">
                   Our academic advisor will send the syllabus and fee details to
                   your contact.
                 </p>
                 <button
-                  onClick={() => {
-                    setEnrollModalCourse(null);
-                    setSubmitted(false);
-                  }}
+                  onClick={closeModal}
                   className="px-5 py-2.5 rounded-xl bg-blue-600 text-white font-bold text-xs"
                 >
                   Close
@@ -373,7 +414,7 @@ export default function EdutechPage() {
               >
                 <div>
                   <span className="text-[10px] font-bold text-amber-600 uppercase tracking-wider">
-                    Course Inquiry
+                    Course Enquiry
                   </span>
                   <h3 className="text-lg font-bold text-slate-900">
                     {enrollModalCourse}
@@ -386,6 +427,7 @@ export default function EdutechPage() {
                   </label>
                   <input
                     name="name"
+                    autoFocus
                     type="text"
                     required
                     placeholder="Enter your name"
@@ -415,6 +457,18 @@ export default function EdutechPage() {
                     type="tel"
                     required
                     placeholder="Enter your phone number"
+                    className="w-full px-3.5 py-2 rounded-lg border border-slate-200 text-xs focus:ring-2 focus:ring-blue-600 outline-none"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs font-semibold text-slate-700 mb-1">
+                    Your Question (optional)
+                  </label>
+                  <textarea
+                    name="message"
+                    rows={3}
+                    placeholder="Batch timings, fees, eligibility..."
                     className="w-full px-3.5 py-2 rounded-lg border border-slate-200 text-xs focus:ring-2 focus:ring-blue-600 outline-none"
                   />
                 </div>

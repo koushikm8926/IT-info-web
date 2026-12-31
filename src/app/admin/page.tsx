@@ -1,10 +1,8 @@
 import { Suspense } from "react";
-import Image from "next/image";
-import Link from "next/link";
 import { redirect } from "next/navigation";
 import { isAdmin } from "@/lib/server/auth";
 import { getStore } from "@/lib/server/store";
-import { logout } from "./actions";
+import { AdminHeader } from "./AdminHeader";
 import { SubmissionList } from "./SubmissionList";
 
 const LIMIT = 1000;
@@ -23,26 +21,7 @@ async function Dashboard() {
 
   return (
     <>
-      <header className="bg-white border-b border-slate-200">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between gap-4">
-          <Image
-            src="/images/logo.png"
-            alt="Innovexa Systems"
-            width={564}
-            height={400}
-            priority
-            className="h-14 w-auto"
-          />
-          <nav className="flex items-center gap-5 text-sm font-medium text-slate-600">
-            <Link href="/" className="hover:text-blue-600">
-              View website
-            </Link>
-            <form action={logout}>
-              <button className="hover:text-blue-600">Sign out</button>
-            </form>
-          </nav>
-        </div>
-      </header>
+      <AdminHeader current="enquiries" />
       <main className="max-w-6xl mx-auto px-4 sm:px-6 py-8 space-y-6">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <h1 className="text-2xl font-bold text-slate-900">Enquiries &amp; applications</h1>
