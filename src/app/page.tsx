@@ -27,6 +27,7 @@ import {
 import { SITE_DATA } from "@/data/site-data";
 import { FadeIn, StaggerContainer, StaggerItem } from "@/components/ui/fade-in";
 import { HeroReveal } from "@/components/motion/HeroReveal";
+import { LogoMarquee } from "@/components/motion/LogoMarquee";
 import { Magnetic } from "@/components/motion/Magnetic";
 import { Parallax } from "@/components/motion/Parallax";
 import { RevealText } from "@/components/motion/RevealText";
@@ -167,6 +168,17 @@ export default function HomePage() {
           </div>
         </div>
       </HeroReveal>
+
+      {/* CONSULTING FIRMS LOGO STRIP */}
+      <section aria-labelledby="firms-heading" className="space-y-8">
+        <h2
+          id="firms-heading"
+          className="px-4 text-center text-2xl sm:text-3xl font-black text-slate-900 tracking-tight"
+        >
+          Leading Names in Global Consulting
+        </h2>
+        <LogoMarquee />
+      </section>
 
       {/* 3. ABOUT INNOVEXA SYSTEMS */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

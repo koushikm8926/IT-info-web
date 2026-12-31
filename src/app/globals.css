@@ -215,3 +215,27 @@
     transform: none;
   }
 }
+
+/* --- Logo marquee: one line, right to left, endless ------------------- */
+.logo-marquee {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+}
+.logo-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: logoMarquee 45s linear infinite;
+}
+.logo-marquee:hover .logo-marquee-track {
+  animation-play-state: paused;
+}
+@keyframes logoMarquee {
+  to { transform: translateX(-50%); }
+}
+/* Reduced motion: no auto-scroll, swipe or scroll the row by hand instead. */
+@media (prefers-reduced-motion: reduce) {
+  .logo-marquee { overflow-x: auto; }
+  .logo-marquee-track { animation: none; }
+  .logo-marquee-track > [aria-hidden="true"] { display: none; }
+}
