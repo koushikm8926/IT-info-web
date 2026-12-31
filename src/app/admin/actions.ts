@@ -1,26 +1,12 @@
 "use server";
 
-import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { refresh, updateTag } from "next/cache";
 import { COURSE_CATALOG } from "@/data/courses";
 import { STATUSES, type Status } from "@/lib/submissions";
-import { checkCredentials, endSession, isAdmin, startSession } from "@/lib/server/auth";
-import { clientIp } from "@/lib/server/client-ip";
+import { endSession, isAdmin } from "@/lib/server/auth";
 import { COURSES_TAG } from "@/lib/server/courses";
 import { getStore } from "@/lib/server/store";
-
-export async function login(_prev: string | null, data: FormData): Promise<string | null> {
-  const tries = await getStore().hit(`login:${clientIp(await headers())}`, 900);
-  if (tries > 10) return "Too many attempts. Please wait 15 minutes and try again.";
-
-  const email = String(data.get("email") ?? "");
-  const password = String(data.get("password") ?? "").slice(0, 500);
-  if (!(await checkCredentials(email, password))) return "Wrong email or password.";
-
-  await startSession();
-  redirect("/admin");
-}
 
 export async function logout() {
   await endSession();
