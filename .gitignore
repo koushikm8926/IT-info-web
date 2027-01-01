@@ -42,3 +42,4 @@ next-env.d.ts
 
 # local form submissions (development only)
 /.data/
+/.amplify/
